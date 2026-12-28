@@ -1,145 +1,111 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  // =====================================
-  // NOTIFYX - SMART NOTIFICATION SYSTEM
-  // =====================================
-
   const $ = id => document.getElementById(id);
 
+  // =====================================
+  // NOTIFYX DATA
+  // =====================================
+
   const STORAGE = {
-    notifications: "notifyx_notifications",
-    account: "notifyx_account",
-    settings: "notifyx_settings"
+    account: "notifyx_account_v2",
+    notifications: "notifyx_data_v2",
+    settings: "notifyx_settings_v2"
   };
 
   const SOURCES = [
+    {name:"WhatsApp", icon:"◉", color:"#42d879"},
+    {name:"Messages", icon:"▤", color:"#20c9b2"},
+    {name:"Telegram", icon:"➤", color:"#56aaff"},
+    {name:"Gmail", icon:"✉", color:"#ff7185"},
+    {name:"Vodafone Cash", icon:"◆", color:"#ed6571"},
+    {name:"Orange", icon:"●", color:"#ffa43d"},
+    {name:"Etisalat", icon:"◈", color:"#52d8b5"}
+  ];
+
+  const initialNotifications = [
     {
-      name: "WhatsApp",
-      icon: "◉",
-      color: "#48d66f",
-      description: "رسائل ومحادثات WhatsApp."
+      id:1,
+      app:"WhatsApp",
+      sender:"أحمد",
+      message:"السلام عليكم، هل انتهيتم من التصميم؟",
+      at:Date.now()-120000,
+      read:false
     },
     {
-      name: "Messages",
-      icon: "▤",
-      color: "#43d5b8",
-      description: "الرسائل النصية القصيرة SMS."
+      id:2,
+      app:"Messages",
+      sender:"شركة الشحن",
+      message:"طلبك في الطريق. يمكنك متابعة حالة الطلب.",
+      at:Date.now()-300000,
+      read:false
     },
     {
-      name: "Telegram",
-      icon: "➤",
-      color: "#56aaff",
-      description: "رسائل ومحادثات Telegram."
+      id:3,
+      app:"Telegram",
+      sender:"سارة",
+      message:"تم إرسال الملفات المطلوبة.",
+      at:Date.now()-600000,
+      read:true
     },
     {
-      name: "Gmail",
-      icon: "✉",
-      color: "#ff6f80",
-      description: "إشعارات البريد الإلكتروني."
+      id:4,
+      app:"Gmail",
+      sender:"إدارة المشروع",
+      message:"تم استلام طلبك بنجاح.",
+      at:Date.now()-900000,
+      read:true
     },
     {
-      name: "Vodafone Cash",
-      icon: "◆",
-      color: "#e94b58",
-      description: "إشعارات الخدمات المالية التي تظهر على الهاتف."
+      id:5,
+      app:"WhatsApp",
+      sender:"محمد",
+      message:"سأرسل لك التحديثات الجديدة قريباً.",
+      at:Date.now()-1500000,
+      read:false
     },
     {
-      name: "Orange",
-      icon: "●",
-      color: "#ff9d35",
-      description: "إشعارات خدمات Orange."
-    },
-    {
-      name: "Etisalat",
-      icon: "◈",
-      color: "#55d8b1",
-      description: "إشعارات خدمات Etisalat."
+      id:6,
+      app:"Vodafone Cash",
+      sender:"إشعار خدمة",
+      message:"هذا إشعار تجريبي لخدمة مالية.",
+      at:Date.now()-2400000,
+      read:true
     }
   ];
 
-  const demoNotifications = [
-    {
-      id: 1,
-      app: "WhatsApp",
-      sender: "أحمد",
-      message: "السلام عليكم، هل انتهيتم من التصميم؟",
-      at: Date.now() - 120000,
-      read: false
-    },
-    {
-      id: 2,
-      app: "Messages",
-      sender: "شركة الشحن",
-      message: "طلبك في الطريق. يمكنك متابعة حالة الطلب.",
-      at: Date.now() - 300000,
-      read: false
-    },
-    {
-      id: 3,
-      app: "Telegram",
-      sender: "سارة",
-      message: "تم إرسال الملفات المطلوبة.",
-      at: Date.now() - 600000,
-      read: true
-    },
-    {
-      id: 4,
-      app: "Gmail",
-      sender: "إدارة المشروع",
-      message: "تم استلام طلبك بنجاح.",
-      at: Date.now() - 900000,
-      read: true
-    },
-    {
-      id: 5,
-      app: "WhatsApp",
-      sender: "محمد",
-      message: "سأرسل لك التحديثات الجديدة قريباً.",
-      at: Date.now() - 1500000,
-      read: false
-    },
-    {
-      id: 6,
-      app: "Vodafone Cash",
-      sender: "إشعار خدمة",
-      message: "هذا إشعار تجريبي لخدمة مالية.",
-      at: Date.now() - 2400000,
-      read: true
-    }
-  ];
-
-  let notifications = loadData(
-    STORAGE.notifications,
-    demoNotifications
-  );
-
-  let settings = loadData(STORAGE.settings, {
-    sound: true,
-    alerts: true,
-    save: true
-  });
-
-  let authMode = "login";
-  let muted = false;
-  let paused = false;
-  let audio = null;
-  let toastTimer = null;
-  let clearTimer = null;
-  let phoneConnected = false;
-
-  // =====================================
-  // STORAGE
-  // =====================================
-
-  function loadData(key, fallback) {
+  function readStorage(key, fallback) {
     try {
-      const data = localStorage.getItem(key);
-      return data ? JSON.parse(data) : fallback;
+      const value = localStorage.getItem(key);
+      return value ? JSON.parse(value) : fallback;
     } catch {
       return fallback;
     }
   }
+
+  let account = readStorage(STORAGE.account, null);
+
+  let notifications = readStorage(
+    STORAGE.notifications,
+    initialNotifications
+  );
+
+  let settings = readStorage(STORAGE.settings, {
+    sound:true,
+    alerts:true,
+    save:true
+  });
+
+  let muted = false;
+  let paused = false;
+  let phoneConnected = false;
+  let authMode = "login";
+  let audio = null;
+  let toastTimer = null;
+
+  // =====================================
+  // SAVE DATA
+  // =====================================
 
   function saveNotifications() {
     if (settings.save) {
@@ -159,71 +125,53 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
     })[char]);
   }
 
   function getSource(name) {
-    return SOURCES.find(s => s.name === name) || {
-      name,
-      icon: "♧",
-      color: "#168dff",
-      description: "مصدر إشعار آخر."
-    };
+    return SOURCES.find(s => s.name === name) ||
+      {name,icon:"♧",color:"#20b9c8"};
   }
 
-  function getDate(time) {
+  function formatDate(time) {
     return new Date(time).toLocaleString("ar-EG", {
-      dateStyle: "full",
-      timeStyle: "short"
+      dateStyle:"full",
+      timeStyle:"short"
     });
   }
 
-  function getShortDate(time) {
+  function shortDate(time) {
     return new Date(time).toLocaleString("ar-EG", {
-      day: "numeric",
-      month: "short",
-      hour: "2-digit",
-      minute: "2-digit"
+      day:"numeric",
+      month:"short",
+      hour:"2-digit",
+      minute:"2-digit"
     });
   }
 
   // =====================================
-  // AUTHENTICATION - DEMO ONLY
+  // TOAST
   // =====================================
 
-  const demoAccount = {
-    name: "مدير NOTIFYX",
-    email: "demo@notifyx.com",
-    password: "Notifyx123"
-  };
+  function toast(message) {
+    $("toast").textContent = message;
+    $("toast").hidden = false;
 
-  function getAccount() {
-    return loadData(STORAGE.account, null);
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+      $("toast").hidden = true;
+    }, 3500);
   }
 
-  function showAuth() {
-    $("authScreen").hidden = false;
-    $("app").hidden = true;
-  }
-
-  function showApp() {
-    const account = getAccount();
-
-    $("authScreen").hidden = true;
-    $("app").hidden = false;
-
-    $("adminName").textContent =
-      account?.name || demoAccount.name;
-
-    renderAll();
-    updateSettingsUI();
-    updateDate();
-  }
+  // =====================================
+  // LOGIN AND REGISTER
+  // =====================================
 
   function setAuthMode(mode) {
     authMode = mode;
@@ -235,13 +183,13 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     });
 
-    const register = mode === "register";
+    const registering = mode === "register";
 
-    $("authName").hidden = !register;
-    $("nameLabel").hidden = !register;
-    $("authName").required = register;
+    $("nameLabel").hidden = !registering;
+    $("authName").hidden = !registering;
+    $("authName").required = registering;
 
-    $("authSubmit").textContent = register
+    $("authSubmit").textContent = registering
       ? "إنشاء الحساب"
       : "تسجيل الدخول";
 
@@ -254,6 +202,23 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  function showAuth() {
+    $("authScreen").hidden = false;
+    $("app").hidden = true;
+  }
+
+  function showApp() {
+    $("authScreen").hidden = true;
+    $("app").hidden = false;
+
+    $("adminName").textContent =
+      account?.name || "مدير NOTIFYX";
+
+    renderAll();
+    updateSettingsUI();
+    updateDate();
+  }
+
   $("authForm").addEventListener("submit", event => {
     event.preventDefault();
 
@@ -261,27 +226,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const password = $("authPassword").value;
     const name = $("authName").value.trim();
 
-    let account = getAccount();
-
     if (authMode === "register") {
 
       if (name.length < 2) {
         $("authError").textContent =
-          "اكتبي اسم المدير بشكل صحيح.";
+          "يرجى إدخال اسم صحيح.";
         return;
       }
 
       if (account) {
         $("authError").textContent =
-          "يوجد حساب مسجل بالفعل على هذا الجهاز.";
+          "يوجد حساب مسجل على هذا الجهاز. استخدمي تسجيل الدخول.";
         return;
       }
 
-      account = {
-        name,
-        email,
-        password
-      };
+      account = {name,email,password};
 
       localStorage.setItem(
         STORAGE.account,
@@ -290,25 +249,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
     } else {
 
-      const validDemo =
-        email === demoAccount.email &&
-        password === demoAccount.password;
+      const demo =
+        email === "demo@notifyx.com" &&
+        password === "Notifyx123";
 
-      const validAccount =
+      const saved =
         account &&
         email === account.email &&
         password === account.password;
 
-      if (!validDemo && !validAccount) {
+      if (!demo && !saved) {
         $("authError").textContent =
           "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
         return;
       }
 
-      if (validDemo && !account) {
+      if (demo && !account) {
+        account = {
+          name:"مدير NOTIFYX",
+          email,
+          password
+        };
+
         localStorage.setItem(
           STORAGE.account,
-          JSON.stringify(demoAccount)
+          JSON.stringify(account)
         );
       }
     }
@@ -317,7 +282,7 @@ document.addEventListener("DOMContentLoaded", () => {
     $("authError").textContent = "";
 
     showApp();
-    toast("مرحباً بك في NOTIFYX!");
+    toast("مرحباً بك في NOTIFYX");
   });
 
   $("showPassword").addEventListener("change", event => {
@@ -328,7 +293,6 @@ document.addEventListener("DOMContentLoaded", () => {
   $("logoutBtn").addEventListener("click", () => {
     if (confirm("هل تريد تسجيل الخروج؟")) {
       showAuth();
-      toast("تم تسجيل الخروج من العرض.");
     }
   });
 
@@ -337,16 +301,16 @@ document.addEventListener("DOMContentLoaded", () => {
   // =====================================
 
   const pageNames = {
-    dashboard: "لوحة التحكم",
-    notifications: "مركز الإشعارات",
-    sources: "مصادر الرسائل",
-    phone: "ربط الهاتف",
-    analytics: "الإحصائيات والتحليلات",
-    settings: "الإعدادات والخصوصية"
+    dashboard:"لوحة التحكم",
+    notifications:"مركز الإشعارات",
+    sources:"مصادر الرسائل",
+    phone:"ربط الهاتف",
+    analytics:"الإحصائيات والتحليلات",
+    settings:"الإعدادات والخصوصية"
   };
 
   function openPage(page) {
-    if (!$(page)) return;
+    if (!$ (page)) return;
 
     document.querySelectorAll(".page").forEach(section => {
       section.classList.remove("active-page");
@@ -366,8 +330,8 @@ document.addEventListener("DOMContentLoaded", () => {
     $("sidebar").classList.remove("open");
 
     if (page === "notifications") renderNotifications();
-    if (page === "analytics") renderAnalytics();
     if (page === "sources") renderSources();
+    if (page === "analytics") renderAnalytics();
   }
 
   document.querySelectorAll(".nav-link").forEach(link => {
@@ -391,7 +355,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // =====================================
-  // NOTIFICATION RENDERING
+  // NOTIFICATION CARD
   // =====================================
 
   function notificationHTML(item) {
@@ -401,51 +365,64 @@ document.addEventListener("DOMContentLoaded", () => {
       <article class="notification-card ${item.read ? "" : "unread"}">
 
         <div class="source-icon"
-             style="--source-color:${source.color}">
+          style="--source-color:${source.color}">
           ${source.icon}
         </div>
 
         <div class="notification-info">
           <h4>${escapeHTML(item.sender)}</h4>
+
           <p>${escapeHTML(item.message)}</p>
+
           <small>
-            ${escapeHTML(item.app)} · ${getShortDate(item.at)}
-            · <span class="status-dot ${item.read ? "read" : ""}"></span>
+            ${escapeHTML(item.app)}
+            · ${shortDate(item.at)}
+            ·
+            <span class="status-dot ${item.read ? "read" : ""}"></span>
             ${item.read ? "مقروء" : "جديد"}
           </small>
         </div>
 
         <div class="notification-actions">
+
           <button class="mini-action"
-                  data-action="details"
-                  data-id="${item.id}">
+            data-action="details"
+            data-id="${item.id}">
             عرض
           </button>
 
           <button class="mini-action"
-                  data-action="read"
-                  data-id="${item.id}">
-            ${item.read ? "✓" : "مقروء"}
+            data-action="read"
+            data-id="${item.id}">
+            ${item.read ? "✓ مقروء" : "تعليم"}
           </button>
 
           <button class="mini-action"
-                  data-action="delete"
-                  data-id="${item.id}">
+            data-action="delete"
+            data-id="${item.id}">
             حذف
           </button>
+
         </div>
 
       </article>
     `;
   }
 
+  // =====================================
+  // FILTERS AND SEARCH
+  // =====================================
+
   function renderNotifications() {
-    const search = $("searchInput").value.trim().toLowerCase();
+    const search = $("searchInput").value
+      .trim().toLowerCase();
+
     const sourceFilter = $("sourceFilter").value;
     const statusFilter = $("statusFilter").value;
 
     const filtered = notifications
       .filter(item => {
+
         const matchesSearch =
           item.sender.toLowerCase().includes(search) ||
           item.message.toLowerCase().includes(search) ||
@@ -460,9 +437,12 @@ document.addEventListener("DOMContentLoaded", () => {
           (statusFilter === "read" && item.read) ||
           (statusFilter === "unread" && !item.read);
 
-        return matchesSearch && matchesSource && matchesStatus;
+        return matchesSearch &&
+          matchesSource &&
+          matchesStatus;
+
       })
-      .sort((a, b) => b.at - a.at);
+      .sort((a,b) => b.at - a.at);
 
     $("notificationList").innerHTML =
       filtered.map(notificationHTML).join("");
@@ -475,84 +455,10 @@ document.addEventListener("DOMContentLoaded", () => {
   $("statusFilter").addEventListener("change", renderNotifications);
 
   // =====================================
-  // NOTIFICATION ACTIONS
-  // =====================================
-
-  function markAllRead() {
-    notifications.forEach(item => item.read = true);
-
-    saveNotifications();
-    renderAll();
-    toast("تم تعليم جميع الإشعارات كمقروءة.");
-  }
-
-  function clearNotifications() {
-    if (!notifications.length) {
-      toast("لا توجد إشعارات لمسحها.");
-      return;
-    }
-
-    if (!confirm("هل أنت متأكد من حذف جميع الإشعارات؟")) {
-      return;
-    }
-
-    notifications = [];
-
-    saveNotifications();
-    renderAll();
-    toast("تم مسح جميع الإشعارات.");
-  }
-
-  function notificationAction(action, id) {
-    const item = notifications.find(
-      notification => notification.id === Number(id)
-    );
-
-    if (!item) return;
-
-    if (action === "read") {
-      item.read = true;
-      saveNotifications();
-      renderAll();
-      toast("تم تحديث حالة الإشعار.");
-    }
-
-    if (action === "delete") {
-      notifications = notifications.filter(
-        notification => notification.id !== item.id
-      );
-
-      saveNotifications();
-      renderAll();
-      toast("تم حذف الإشعار.");
-    }
-
-    if (action === "details") {
-      showDetails(item);
-    }
-  }
-
-  $("notificationList").addEventListener("click", event => {
-    const button = event.target.closest("[data-action]");
-    if (!button) return;
-
-    notificationAction(
-      button.dataset.action,
-      button.dataset.id
-    );
-  });
-
-  $("readAll").addEventListener("click", markAllRead);
-  $("clear").addEventListener("click", clearNotifications);
-  $("quickRead").addEventListener("click", markAllRead);
-
-  // =====================================
   // DETAILS MODAL
   // =====================================
 
   function showDetails(item) {
-    const source = getSource(item.app);
-
     $("detailContent").innerHTML = `
       <div class="detail-item">
         اسم المرسل
@@ -560,7 +466,7 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
 
       <div class="detail-item">
-        محتوى الإشعار
+        محتوى الرسالة
         <span>${escapeHTML(item.message)}</span>
       </div>
 
@@ -571,7 +477,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       <div class="detail-item">
         وقت الوصول
-        <span>${getDate(item.at)}</span>
+        <span>${formatDate(item.at)}</span>
       </div>
 
       <div class="detail-item">
@@ -583,6 +489,7 @@ document.addEventListener("DOMContentLoaded", () => {
     $("detailModal").hidden = false;
 
     item.read = true;
+
     saveNotifications();
     renderAll();
   }
@@ -598,68 +505,106 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // =====================================
-  // NEW NOTIFICATIONS
+  // READ AND DELETE
   // =====================================
 
-  function addNotification(app, sender, message) {
-    const item = {
-      id: Date.now() + Math.floor(Math.random() * 1000),
-      app,
-      sender,
-      message,
-      at: Date.now(),
-      read: false
-    };
-
-    notifications.unshift(item);
+  function markAllRead() {
+    notifications.forEach(item => {
+      item.read = true;
+    });
 
     saveNotifications();
     renderAll();
 
-    if (!paused && settings.alerts) {
-      showToastNotification(item);
+    toast("تم تعليم جميع الإشعارات كمقروءة.");
+  }
+
+  function clearAll() {
+    if (!notifications.length) {
+      toast("لا توجد إشعارات.");
+      return;
     }
 
-    if (!muted && settings.sound) {
-      playSound();
+    if (!confirm("هل أنت متأكد من حذف جميع الإشعارات؟")) {
+      return;
     }
 
-    return item;
+    notifications = [];
+
+    saveNotifications();
+    renderAll();
+
+    toast("تم مسح جميع الإشعارات.");
   }
 
-  function showToastNotification(item) {
-    const source = getSource(item.app);
+  function notificationAction(action, id) {
+    const item = notifications.find(
+      n => n.id === Number(id)
+    );
 
-    $("toast").innerHTML = `
-      <strong>${source.icon} إشعار جديد - ${escapeHTML(item.app)}</strong>
-      <div>${escapeHTML(item.sender)}</div>
-      <div>${escapeHTML(item.message)}</div>
-    `;
+    if (!item) return;
 
-    $("toast").hidden = false;
+    if (action === "details") {
+      showDetails(item);
+    }
 
-    clearTimeout(toastTimer);
+    if (action === "read") {
+      item.read = true;
 
-    toastTimer = setTimeout(() => {
-      $("toast").hidden = true;
-    }, 4500);
+      saveNotifications();
+      renderAll();
+
+      toast("تم تحديث الإشعار.");
+    }
+
+    if (action === "delete") {
+      notifications = notifications.filter(
+        n => n.id !== item.id
+      );
+
+      saveNotifications();
+      renderAll();
+
+      toast("تم حذف الإشعار.");
+    }
   }
 
-  function toast(message) {
-    $("toast").textContent = message;
-    $("toast").hidden = false;
+  function handleNotificationClick(event) {
+    const button = event.target.closest("[data-action]");
 
-    clearTimeout(toastTimer);
+    if (!button) return;
 
-    toastTimer = setTimeout(() => {
-      $("toast").hidden = true;
-    }, 3000);
+    notificationAction(
+      button.dataset.action,
+      button.dataset.id
+    );
   }
+
+  $("notificationList").addEventListener(
+    "click",
+    handleNotificationClick
+  );
+
+  $("recentList").addEventListener(
+    "click",
+    handleNotificationClick
+  );
+
+  $("readAll").addEventListener("click", markAllRead);
+  $("clear").addEventListener("click", clearAll);
+  $("quickRead").addEventListener("click", markAllRead);
+
+  // =====================================
+  // SOUND
+  // =====================================
 
   function playSound() {
+    if (muted || !settings.sound) return;
+
     try {
       audio ||= new (
-        window.AudioContext || window.webkitAudioContext
+        window.AudioContext ||
+        window.webkitAudioContext
       )();
 
       if (audio.state === "suspended") {
@@ -670,16 +615,16 @@ document.addEventListener("DOMContentLoaded", () => {
       const gain = audio.createGain();
 
       oscillator.frequency.value = 850;
-      gain.gain.value = 0.12;
+      gain.gain.value = 0.1;
 
       oscillator.connect(gain);
       gain.connect(audio.destination);
 
       oscillator.start();
-      oscillator.stop(audio.currentTime + 0.18);
+      oscillator.stop(audio.currentTime + 0.2);
 
     } catch (error) {
-      console.log("Audio is not available.");
+      console.log("Audio unavailable");
     }
   }
 
@@ -687,34 +632,81 @@ document.addEventListener("DOMContentLoaded", () => {
     if (audio && audio.state === "suspended") {
       audio.resume();
     }
-  }, { once: true });
+  });
+
+  // =====================================
+  // NEW NOTIFICATIONS
+  // =====================================
+
+  function addNotification(app, sender, message) {
+
+    const item = {
+      id:Date.now(),
+      app,
+      sender,
+      message,
+      at:Date.now(),
+      read:false
+    };
+
+    notifications.unshift(item);
+
+    saveNotifications();
+    renderAll();
+
+    if (!paused && settings.alerts) {
+      $("toast").innerHTML = `
+        <strong>إشعار جديد - ${escapeHTML(app)}</strong>
+        <div>${escapeHTML(sender)}</div>
+        <div>${escapeHTML(message)}</div>
+      `;
+
+      $("toast").hidden = false;
+
+      clearTimeout(toastTimer);
+
+      toastTimer = setTimeout(() => {
+        $("toast").hidden = true;
+      }, 4500);
+    }
+
+    playSound();
+
+    return item;
+  }
 
   $("testNotification").addEventListener("click", () => {
+
     const examples = [
       {
-        app: "WhatsApp",
-        sender: "أحمد",
-        message: "مرحباً! هذا إشعار تجريبي جديد من NOTIFYX."
+        app:"WhatsApp",
+        sender:"أحمد",
+        message:"مرحباً! هذا إشعار تجريبي من NOTIFYX."
       },
       {
-        app: "Telegram",
-        sender: "سارة",
-        message: "تم إرسال رسالة جديدة إليك."
+        app:"Telegram",
+        sender:"سارة",
+        message:"تم إرسال رسالة جديدة إليك."
       },
       {
-        app: "Gmail",
-        sender: "فريق المشروع",
-        message: "لديك رسالة بريد إلكتروني جديدة."
+        app:"Gmail",
+        sender:"إدارة المشروع",
+        message:"لديك رسالة بريد إلكتروني جديدة."
       },
       {
-        app: "Messages",
-        sender: "خدمة الرسائل",
-        message: "هذا مثال على إشعار SMS تجريبي."
+        app:"Messages",
+        sender:"خدمة الرسائل",
+        message:"هذا إشعار SMS تجريبي."
       },
       {
-        app: "Orange",
-        sender: "خدمات Orange",
-        message: "هذا نموذج إشعار تجريبي."
+        app:"Orange",
+        sender:"خدمات Orange",
+        message:"هذا إشعار تجريبي لخدمات Orange."
+      },
+      {
+        app:"Etisalat",
+        sender:"خدمات Etisalat",
+        message:"لديك إشعار تجريبي جديد."
       }
     ];
 
@@ -730,17 +722,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // =====================================
-  // SOUND & PAUSE CONTROLS
+  // QUICK CONTROLS
   // =====================================
 
   function updateControlButtons() {
-    $("mute").textContent = muted
-      ? "♫ تشغيل الصوت"
-      : "♫ كتم الصوت";
-
-    $("pause").textContent = paused
-      ? "▶ استئناف التنبيهات"
-      : "Ⅱ إيقاف التنبيهات";
 
     $("quickMute").textContent = muted
       ? "♫ تشغيل الصوت"
@@ -749,20 +734,21 @@ document.addEventListener("DOMContentLoaded", () => {
     $("quickPause").textContent = paused
       ? "▶ استئناف التنبيهات"
       : "Ⅱ إيقاف التنبيهات";
-
-    $("mute").setAttribute("aria-pressed", muted);
-    $("pause").setAttribute("aria-pressed", paused);
   }
 
-  $("mute").addEventListener("click", () => {
+  function toggleMute() {
     muted = !muted;
+
     updateControlButtons();
 
-    toast(muted ? "تم كتم الصوت." : "تم تشغيل الصوت.");
-  });
+    toast(
+      muted ? "تم كتم الصوت." : "تم تشغيل الصوت."
+    );
+  }
 
-  $("pause").addEventListener("click", () => {
+  function togglePause() {
     paused = !paused;
+
     updateControlButtons();
 
     toast(
@@ -770,24 +756,10 @@ document.addEventListener("DOMContentLoaded", () => {
         ? "تم إيقاف التنبيهات."
         : "تم استئناف التنبيهات."
     );
-  });
+  }
 
-  $("quickMute").addEventListener("click", () => {
-    muted = !muted;
-    updateControlButtons();
-    toast(muted ? "تم كتم الصوت." : "تم تشغيل الصوت.");
-  });
-
-  $("quickPause").addEventListener("click", () => {
-    paused = !paused;
-    updateControlButtons();
-
-    toast(
-      paused
-        ? "تم إيقاف التنبيهات."
-        : "تم استئناف التنبيهات."
-    );
-  });
+  $("quickMute").addEventListener("click", toggleMute);
+  $("quickPause").addEventListener("click", togglePause);
 
   $("quickTest").addEventListener("click", () => {
     $("testNotification").click();
@@ -800,57 +772,44 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function renderSources() {
     $("sourceCards").innerHTML = SOURCES.map(source => {
+
       const count = notifications.filter(
         item => item.app === source.name
       ).length;
 
       return `
-        <div class="source-card">
+        <article class="source-card">
+
           <div class="source-icon"
-               style="--source-color:${source.color}">
+            style="--source-color:${source.color}">
             ${source.icon}
           </div>
 
-          <h3>${source.name}</h3>
-          <p>${source.description}</p>
+          <h3>${escapeHTML(source.name)}</h3>
+
+          <p>
+            مصدر إشعارات ضمن نموذج العرض التجريبي.
+          </p>
 
           <span class="source-tag">
-            ${count} إشعار تجريبي
+            ${count} إشعار مسجل
           </span>
-        </div>
+
+        </article>
       `;
+
     }).join("");
   }
 
   // =====================================
-  // CHARTS & ANALYTICS
+  // CHARTS
   // =====================================
 
-  function chartHTML(source, count, max) {
-    const percent = max
-      ? Math.max(3, count / max * 100)
-      : 0;
-
-    return `
-      <div class="chart-row">
-        <div class="chart-label">
-          <span>${escapeHTML(source)}</span>
-          <strong>${count}</strong>
-        </div>
-
-        <div class="chart-track">
-          <div class="chart-fill"
-               style="width:${percent}%">
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
   function renderCharts() {
+
     const counts = SOURCES.map(source => ({
-      name: source.name,
-      count: notifications.filter(
+      name:source.name,
+      count:notifications.filter(
         item => item.app === source.name
       ).length
     }));
@@ -860,55 +819,90 @@ document.addEventListener("DOMContentLoaded", () => {
       ...counts.map(item => item.count)
     );
 
-    const html = counts.map(item =>
-      chartHTML(item.name, item.count, max)
-    ).join("");
+    const html = counts.map(item => {
+
+      const percentage = item.count
+        ? Math.max(3, item.count / max * 100)
+        : 0;
+
+      return `
+        <div class="chart-row">
+
+          <div class="chart-label">
+            <span>${escapeHTML(item.name)}</span>
+            <strong>${item.count}</strong>
+          </div>
+
+          <div class="chart-track">
+            <div class="chart-fill"
+              style="width:${percentage}%">
+            </div>
+          </div>
+
+        </div>
+      `;
+
+    }).join("");
 
     $("sourceChart").innerHTML = html;
     $("analyticsChart").innerHTML = html;
   }
 
+  // =====================================
+  // ANALYTICS
+  // =====================================
+
   function renderAnalytics() {
+
     const total = notifications.length;
-    const read = notifications.filter(item => item.read).length;
+
+    const read = notifications.filter(
+      item => item.read
+    ).length;
+
     const unread = total - read;
-    const active = new Set(notifications.map(item => item.app)).size;
+
+    const activeSources = new Set(
+      notifications.map(item => item.app)
+    ).size;
 
     $("analyticsTotal").textContent = total;
     $("analyticsRead").textContent = read;
     $("analyticsUnread").textContent = unread;
-    $("analyticsSources").textContent = active;
+    $("analyticsSources").textContent = activeSources;
 
     renderCharts();
   }
 
   // =====================================
-  // PHONE CONNECTION - SIMULATION
+  // PHONE SIMULATION
   // =====================================
 
   function updatePhoneStatus() {
-    const status = $("phoneStatus");
 
-    status.className = "connection-status " +
-      (phoneConnected ? "connected" : "disconnected");
+    $("phoneStatus").className =
+      "connection-status " +
+      (phoneConnected ? "connected" : "");
 
-    status.innerHTML = phoneConnected
+    $("phoneStatus").innerHTML = phoneConnected
       ? '<span class="online-dot"></span> اتصال تجريبي نشط'
-      : '<span class="online-dot"></span> غير متصل - وضع تجريبي';
+      : "غير متصل - وضع تجريبي";
   }
 
   $("connectPhone").addEventListener("click", () => {
     phoneConnected = true;
+
     updatePhoneStatus();
 
-    toast("تم تشغيل محاكاة اتصال الهاتف.");
+    toast("تم تشغيل محاكاة الاتصال.");
   });
 
   $("disconnectPhone").addEventListener("click", () => {
     phoneConnected = false;
+
     updatePhoneStatus();
 
-    toast("تم فصل محاكاة الاتصال.");
+    toast("تم فصل الاتصال.");
   });
 
   // =====================================
@@ -924,12 +918,14 @@ document.addEventListener("DOMContentLoaded", () => {
   $("soundSetting").addEventListener("change", event => {
     settings.sound = event.target.checked;
     saveSettings();
+
     toast("تم تحديث إعدادات الصوت.");
   });
 
   $("alertsSetting").addEventListener("change", event => {
     settings.alerts = event.target.checked;
     saveSettings();
+
     toast("تم تحديث إعدادات التنبيهات.");
   });
 
@@ -943,18 +939,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     saveSettings();
+
     toast("تم تحديث إعدادات حفظ البيانات.");
   });
 
   $("deleteData").addEventListener("click", () => {
-    if (!confirm("سيتم حذف جميع بيانات العرض المحفوظة. هل أنت متأكد؟")) {
+
+    if (!confirm("هل تريد حذف جميع بيانات العرض المحفوظة؟")) {
       return;
     }
 
     notifications = [];
-    saveNotifications();
 
+    saveNotifications();
     renderAll();
+
     toast("تم حذف بيانات العرض.");
   });
 
@@ -963,40 +962,56 @@ document.addEventListener("DOMContentLoaded", () => {
   // =====================================
 
   function renderDashboard() {
+
     const total = notifications.length;
-    const unread = notifications.filter(item => !item.read).length;
+
+    const unread = notifications.filter(
+      item => !item.read
+    ).length;
+
     const read = total - unread;
+
+    const sources = new Set(
+      notifications.map(item => item.app)
+    ).size;
 
     $("totalCount").textContent = total;
     $("unreadCount").textContent = unread;
     $("readCount").textContent = read;
-
-    $("sourceCount").textContent =
-      new Set(notifications.map(item => item.app)).size;
+    $("sourceCount").textContent = sources;
 
     $("navCount").textContent = unread;
     $("topBadge").textContent = unread;
 
     const recent = [...notifications]
-      .sort((a, b) => b.at - a.at)
-      .slice(0, 4);
+      .sort((a,b) => b.at - a.at)
+      .slice(0,4);
 
     $("recentList").innerHTML = recent.length
       ? recent.map(notificationHTML).join("")
-      : '<p class="empty-state">لا توجد إشعارات حتى الآن.</p>';
+      : '<div class="empty-state">لا توجد إشعارات حالياً.</div>';
 
     renderCharts();
   }
 
-  $("recentList").addEventListener("click", event => {
-    const button = event.target.closest("[data-action]");
-    if (!button) return;
+  // =====================================
+  // DATE
+  // =====================================
 
-    notificationAction(
-      button.dataset.action,
-      button.dataset.id
-    );
-  });
+  function updateDate() {
+
+    $("currentDate").textContent =
+      new Date().toLocaleDateString("ar-EG", {
+        weekday:"long",
+        year:"numeric",
+        month:"long",
+        day:"numeric"
+      });
+  }
+
+  // =====================================
+  // RENDER EVERYTHING
+  // =====================================
 
   function renderAll() {
     renderDashboard();
@@ -1007,25 +1022,11 @@ document.addEventListener("DOMContentLoaded", () => {
     updatePhoneStatus();
   }
 
-  function updateDate() {
-    $("currentDate").textContent =
-      new Date().toLocaleDateString("ar-EG", {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric"
-      });
-  }
-
   // =====================================
-  // START APPLICATION
+  // START
   // =====================================
 
   setAuthMode("login");
-
-  // دخول تجريبي تلقائي غير مفعل:
-  // استخدمي بيانات العرض الموجودة في شاشة الدخول.
-
   showAuth();
 
 });
