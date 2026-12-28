@@ -76,6 +76,16 @@ class MainActivity : Activity() {
     private fun showMainControls() {
         authPanel.removeAllViews()
         authPanel.addView(label("الحساب: ${auth.currentUser?.email ?: ""}"))
+        val syncToggle = CheckBox(this).apply {
+            text = "مزامنة محتوى الإشعارات مع Firebase (بموافقتك)"
+            setTextColor(0xFFFFFFFF.toInt())
+            isChecked = prefs.getBoolean(NotificationCaptureService.KEY_SYNC, false)
+            setOnCheckedChangeListener { _, checked ->
+                prefs.edit().putBoolean(NotificationCaptureService.KEY_SYNC, checked).apply()
+                toast(if (checked) "تم تفعيل المزامنة." else "تم إيقاف المزامنة.")
+            }
+        }
+        authPanel.addView(syncToggle)
         authPanel.addView(action("إعداد صلاحية الوصول للإشعارات") { startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) })
         authPanel.addView(action("تسجيل الخروج") {
             auth.signOut(); prefs.edit().putBoolean(NotificationCaptureService.KEY_SYNC, false).apply(); render()
