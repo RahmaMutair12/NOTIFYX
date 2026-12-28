@@ -1,4 +1,4 @@
-package com.notifyx.mobile
+package com.pixelora.notifyx
 
 import android.app.Activity
 import android.content.Intent
