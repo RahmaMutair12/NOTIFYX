@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080f20">
+  <meta name="description" content="NOTIFYX - Smart Notification Management System">
+  <title>NOTIFYX | إدارة الإشعارات الذكية</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- شاشة تسجيل الدخول -->
+<div id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <div class="brand-logo">N<span>X</span></div>
+    <h1>NOTIFYX</h1>
+    <p class="auth-subtitle">Your Notifications. One Smart Place.</p>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-auth="login">تسجيل الدخول</button>
+      <button class="auth-tab" data-auth="register">إنشاء حساب</button>
+    </div>
+
+    <form id="authForm">
+      <label for="authName" id="nameLabel" hidden>اسم المدير</label>
+      <input id="authName" type="text" placeholder="اسم المدير" hidden>
+
+      <label for="authEmail">البريد الإلكتروني</label>
+      <input id="authEmail" type="email" placeholder="example@email.com" required>
+
+      <label for="authPassword">كلمة المرور</label>
+      <input id="authPassword" type="password" placeholder="كلمة المرور" required minlength="6">
+
+      <label class="show-password">
+        <input type="checkbox" id="showPassword">
+        إظهار كلمة المرور
+      </label>
+
+      <p id="authError" class="error-message"></p>
+      <button class="primary-btn full-btn" type="submit" id="authSubmit">
+        تسجيل الدخول
+      </button>
+    </form>
+
+    <div class="demo-info">
+      حساب تجريبي:
+      <br>
+      demo@notifyx.com
+      <br>
+      Notifyx123
+    </div>
+
+    <p class="auth-footer">NOTIFYX © 2026 | Smart Technology</p>
+  </div>
+</div>
+
+<!-- التطبيق -->
+<div id="app" class="app-layout" hidden>
+
+  <!-- القائمة الجانبية -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+      <div class="brand-logo small-logo">N<span>X</span></div>
+      <div>
+        <h2>NOTIFYX</h2>
+        <small>SMART SYSTEM</small>
+      </div>
+    </div>
+
+    <div class="profile">
+      <div class="avatar">N</div>
+      <div>
+        <strong id="adminName">المدير</strong>
+        <small>Administrator</small>
+      </div>
+      <span class="online-dot"></span>
+    </div>
+
+    <p class="menu-title">القائمة الرئيسية</p>
+
+    <nav class="navigation">
+      <button class="nav-link active" data-page="dashboard">
+        <span>⌂</span> لوحة التحكم
+      </button>
+
+      <button class="nav-link" data-page="notifications">
+        <span>♧</span> مركز الإشعارات
+        <b class="nav-count" id="navCount">0</b>
+      </button>
+
+      <button class="nav-link" data-page="sources">
+        <span>▦</span> مصادر الرسائل
+      </button>
+
+      <button class="nav-link" data-page="phone">
+        <span>▣</span> ربط الهاتف
+      </button>
+
+      <button class="nav-link" data-page="analytics">
+        <span>▥</span> الإحصائيات
+      </button>
+
+      <button class="nav-link" data-page="settings">
+        <span>⚙</span> الإعدادات
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="connection-mini">
+        <span class="online-dot"></span>
+        <div>
+          <strong>حالة النظام</strong>
+          <small>واجهة العرض تعمل</small>
+        </div>
+      </div>
+
+      <button id="logoutBtn" class="logout-btn">
+        ⇥ تسجيل الخروج
+      </button>
+    </div>
+  </aside>
+
+  <!-- المحتوى -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <div class="topbar-right">
+        <button id="menuToggle" class="icon-btn mobile-menu">☰</button>
+        <div>
+          <h2 id="pageTitle">لوحة التحكم</h2>
+          <p id="currentDate">مرحباً بك في NOTIFYX</p>
+        </div>
+      </div>
+
+      <div class="topbar-left">
+        <span class="system-status">
+          <span class="online-dot"></span>
+          النظام جاهز
+        </span>
+
+        <button class="icon-btn notification-top" id="topNotification">
+          ♧
+          <span id="topBadge">0</span>
+        </button>
+
+        <div class="top-avatar">N</div>
+      </div>
+    </header>
+
+    <!-- الصفحات -->
+
+    <!-- الصفحة الرئيسية -->
+    <section id="dashboard" class="page active-page">
+
+      <div class="welcome-banner">
+        <div>
+          <span class="eyebrow">WELCOME TO NOTIFYX</span>
+          <h1>مرحباً بك في عالم الإشعارات الذكية</h1>
+          <p>تحكم في جميع إشعاراتك من مكان واحد.</p>
+          <button class="primary-btn" data-go="notifications">
+            استكشف الإشعارات ←
+          </button>
+        </div>
+
+        <div class="banner-robot">🤖</div>
+        <div class="banner-glow"></div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h3>نظرة عامة</h3>
+          <p>ملخص نشاط الإشعارات</p>
+        </div>
+        <span class="live-label">● LIVE DEMO</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card blue">
+          <div class="stat-icon">♧</div>
+          <p>إجمالي الإشعارات</p>
+          <h2 id="totalCount">0</h2>
+          <small>جميع الإشعارات المسجلة</small>
+        </div>
+
+        <div class="stat-card purple">
+          <div class="stat-icon">✉</div>
+          <p>غير المقروءة</p>
+          <h2 id="unreadCount">0</h2>
+          <small>تحتاج إلى مراجعة</small>
+        </div>
+
+        <div class="stat-card green">
+          <div class="stat-icon">✓</div>
+          <p>المقروءة</p>
+          <h2 id="readCount">0</h2>
+          <small>إشعارات تمت مراجعتها</small>
+        </div>
+
+        <div class="stat-card orange">
+          <div class="stat-icon">▦</div>
+          <p>المصادر النشطة</p>
+          <h2 id="sourceCount">0</h2>
+          <small>مصادر متاحة للمتابعة</small>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>أحدث الإشعارات</h3>
+              <p>آخر الرسائل التي وصلت للنظام</p>
+            </div>
+            <button class="text-btn" data-go="notifications">عرض الكل ←</button>
+          </div>
+          <div id="recentList" class="notification-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>مصادر الإشعارات</h3>
+              <p>توزيع الإشعارات حسب التطبيق</p>
+            </div>
+          </div>
+          <div id="sourceChart" class="source-chart"></div>
+        </div>
+
+      </div>
+
+      <div class="panel quick-panel">
+        <div class="panel-heading">
+          <div>
+            <h3>التحكم السريع</h3>
+            <p>أدوات إدارة الإشعارات</p>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button id="quickRead">✓ تعليم الكل كمقروء</button>
+          <button id="quickMute">♫ كتم الصوت</button>
+          <button id="quickPause">Ⅱ إيقاف التنبيهات</button>
+          <button id="quickTest">＋ تجربة إشعار جديد</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- مركز الإشعارات -->
+    <section id="notifications" class="page">
+
+      <div class="page-intro">
+        <div>
+          <h2>مركز الإشعارات</h2>
+          <p>تابع جميع الرسائل والإشعارات في مكان واحد.</p>
+        </div>
+        <button id="testNotification" class="primary-btn">＋ إضافة إشعار تجريبي</button>
+      </div>
+
+      <div class="panel">
+
+        <div class="filter-bar">
+          <input id="searchInput" type="search" placeholder="⌕ ابحث عن اسم أو رسالة...">
+
+          <select id="sourceFilter">
+            <option value="all">كل المصادر</option>
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="Messages">Messages</option>
+            <option value="Telegram">Telegram</option>
+            <option value="Gmail">Gmail</option>
+            <option value="Vodafone Cash">Vodafone Cash</option>
+            <option value="Orange">Orange</option>
+            <option value="Etisalat">Etisalat</option>
+          </select>
+
+          <select id="statusFilter">
+            <option value="all">كل الحالات</option>
+            <option value="unread">غير مقروء</option>
+            <option value="read">مقروء</option>
+          </select>
+        </div>
+
+        <div class="toolbar">
+          <button id="readAll">✓ تعليم الكل كمقروء</button>
+          <button id="mute">♫ كتم الصوت</button>
+          <button id="pause">Ⅱ إيقاف التنبيهات</button>
+          <button id="clear">⌫ مسح الكل</button>
+        </div>
+
+        <div id="notificationList" class="notification-list full-list"></div>
+        <p id="emptyState" class="empty-state" hidden>لا توجد إشعارات مطابقة للبحث.</p>
+      </div>
+
+    </section>
+
+    <!-- مصادر الرسائل -->
+    <section id="sources" class="page">
+      <div class="page-intro">
+        <div>
+          <h2>مصادر الرسائل</h2>
+          <p>تعرف على التطبيقات والخدمات التي يدعمها NOTIFYX.</p>
+        </div>
+      </div>
+
+      <div id="sourceCards" class="sources-grid"></div>
+    </section>
+
+    <!-- ربط الهاتف -->
+    <section id="phone" class="page">
+      <div class="page-intro">
+        <div>
+          <h2>ربط الهاتف</h2>
+          <p>إدارة اتصال الهاتف مع لوحة التحكم.</p>
+        </div>
+      </div>
+
+      <div class="phone-layout">
+        <div class="panel phone-panel">
+          <div class="phone-art">📱</div>
+          <h2>اربط هاتفك مع NOTIFYX</h2>
+          <p>تحتاج النسخة الفعلية إلى تطبيق Android مساعد، مع منح إذن الوصول إلى الإشعارات من إعدادات الهاتف.</p>
+          <div id="phoneStatus" class="connection-status disconnected">
+            <span class="online-dot"></span>
+            غير متصل - وضع تجريبي
+          </div>
+          <button id="connectPhone" class="primary-btn">محاكاة الاتصال</button>
+          <button id="disconnectPhone" class="secondary-btn">فصل الاتصال</button>
+        </div>
+
+        <div class="panel">
+          <h3>خطوات الربط الفعلي</h3>
+          <div class="steps">
+            <div><b>01</b><span>تثبيت تطبيق Android المساعد.</span></div>
+            <div><b>02</b><span>فتح إعدادات الوصول للإشعارات.</span></div>
+            <div><b>03</b><span>الموافقة على الصلاحية المطلوبة.</span></div>
+            <div><b>04</b><span>ربط الهاتف بالخادم الآمن.</span></div>
+            <div><b>05</b><span>ظهور الإشعارات داخل لوحة التحكم.</span></div>
+          </div>
+          <p class="privacy-note">لا يتم تفعيل الاتصال الحقيقي بمجرد الضغط على زر المحاكاة.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- الإحصائيات -->
+    <section id="analytics" class="page">
+      <div class="page-intro">
+        <div>
+          <h2>الإحصائيات والتحليلات</h2>
+          <p>تحليل نشاط الرسائل ومصادر الإشعارات.</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card blue">
+          <p>إجمالي الرسائل</p>
+          <h2 id="analyticsTotal">0</h2>
+        </div>
+        <div class="stat-card green">
+          <p>الرسائل المقروءة</p>
+          <h2 id="analyticsRead">0</h2>
+        </div>
+        <div class="stat-card purple">
+          <p>غير المقروءة</p>
+          <h2 id="analyticsUnread">0</h2>
+        </div>
+        <div class="stat-card orange">
+          <p>المصادر</p>
+          <h2 id="analyticsSources">0</h2>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <h3>تحليل المصادر</h3>
+            <p>عدد الإشعارات من كل تطبيق</p>
+          </div>
+        </div>
+        <div id="analyticsChart" class="analytics-chart"></div>
+      </div>
+    </section>
+
+    <!-- الإعدادات -->
+    <section id="settings" class="page">
+      <div class="page-intro">
+        <div>
+          <h2>الإعدادات والخصوصية</h2>
+          <p>تحكم في تجربة الاستخدام وحماية البيانات.</p>
+        </div>
+      </div>
+
+      <div class="panel settings-panel">
+        <h3>إعدادات التنبيهات</h3>
+
+        <div class="setting-row">
+          <div>
+            <strong>التنبيه الصوتي</strong>
+            <small>تشغيل الصوت عند وصول إشعار تجريبي جديد.</small>
+          </div>
+          <input type="checkbox" id="soundSetting" checked>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>التنبيهات الفورية</strong>
+            <small>عرض نافذة تنبيه عند وصول رسالة جديدة.</small>
+          </div>
+          <input type="checkbox" id="alertsSetting" checked>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>الاحتفاظ بالإشعارات</strong>
+            <small>حفظ الإشعارات التجريبية على هذا الجهاز.</small>
+          </div>
+          <input type="checkbox" id="saveSetting" checked>
+        </div>
+
+        <h3 class="settings-subheading">الخصوصية والأمان</h3>
+
+        <div class="privacy-card">
+          <span>🛡️</span>
+          <div>
+            <strong>حماية البيانات</strong>
+            <p>هذه النسخة نموذج تجريبي محلي. لا تستخدمي بيانات أو رسائل شخصية حقيقية فيها.</p>
+          </div>
+        </div>
+
+        <button id="deleteData" class="danger-btn">حذف جميع بيانات العرض</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>NOTIFYX © 2026</div>
+      <div>Your Notifications. One Smart Place.</div>
+    </footer>
+
+  </main>
+</div>
+
+<!-- تفاصيل الإشعار -->
+<div id="detailModal" class="modal" hidden>
+  <div class="modal-card">
+    <button class="modal-close" id="closeModal">×</button>
+    <h2>تفاصيل الإشعار</h2>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<!-- التنبيه العائم -->
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="script.js"></script>
+</body>
+</html>
