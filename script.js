@@ -327,7 +327,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     $("pageTitle").textContent = pageNames[page];
 
-    $("sidebar").classList.remove("open");
+    document.querySelector(".sidebar")?.classList.remove("open");
 
     if (page === "notifications") renderNotifications();
     if (page === "sources") renderSources();
@@ -672,6 +672,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     playSound();
 
+    if ("Notification" in window &&
+        Notification.permission === "granted" &&
+        settings.alerts) {
+      try {
+        new Notification("NOTIFYX — " + app, {
+          body: sender + ": " + message,
+          tag: "notifyx-" + item.id
+        });
+      } catch (error) {
+        console.log("Browser notification unavailable");
+      }
+    }
+
     return item;
   }
 
@@ -873,6 +886,86 @@ document.addEventListener("DOMContentLoaded", () => {
 
     renderCharts();
   }
+
+  // =====================================
+  // EXPORT NOTIFICATIONS
+  // =====================================
+
+  function exportNotifications() {
+    if (!notifications.length) {
+      toast("لا توجد رسائل لتصديرها.");
+      return;
+    }
+
+    const rows = [
+      ["المصدر", "المرسل", "الرسالة", "وقت الوصول", "الحالة"],
+      ...notifications.map(item => [
+        item.app,
+        item.sender,
+        item.message,
+        formatDate(item.at),
+        item.read ? "مقروء" : "غير مقروء"
+      ])
+    ];
+
+    const csv = "\uFEFF" + rows.map(row =>
+      row.map(value => '"' + String(value ?? "").replace(/"/g, '""') + '"').join(",")
+    ).join("\r\n");
+
+    const blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "NOTIFYX-notifications.csv";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    toast("تم تجهيز ملف الرسائل للتصدير.");
+  }
+
+  $("exportNotifications")?.addEventListener("click", exportNotifications);
+
+  // =====================================
+  // BROWSER NOTIFICATION PERMISSION
+  // =====================================
+
+  function updateBrowserPermissionStatus() {
+    const status = $("browserPermissionStatus");
+    if (!status) return;
+
+    if (!("Notification" in window)) {
+      status.textContent = "هذا المتصفح لا يدعم إشعارات سطح المكتب.";
+      return;
+    }
+
+    const labels = {
+      granted: "مفعّل — يمكن عرض إشعارات NOTIFYX التجريبية.",
+      denied: "مرفوض — غيّري إذن الإشعارات من إعدادات المتصفح.",
+      default: "لم يتم طلب الإذن بعد."
+    };
+    status.textContent = "حالة إذن المتصفح: " + labels[Notification.permission];
+  }
+
+  $("enableBrowserNotifications")?.addEventListener("click", async () => {
+    if (!("Notification" in window)) {
+      toast("المتصفح لا يدعم إشعارات سطح المكتب.");
+      updateBrowserPermissionStatus();
+      return;
+    }
+
+    try {
+      await Notification.requestPermission();
+      updateBrowserPermissionStatus();
+      toast(Notification.permission === "granted"
+        ? "تم تفعيل إذن إشعارات المتصفح."
+        : "لم يتم منح إذن الإشعارات.");
+    } catch (error) {
+      toast("تعذر طلب إذن الإشعارات من المتصفح.");
+    }
+  });
+
+  updateBrowserPermissionStatus();
 
   // =====================================
   // PHONE SIMULATION
