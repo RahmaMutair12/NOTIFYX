@@ -1798,3 +1798,22 @@ select:focus-visible {
     cursor: pointer;
   }
 }
+
+
+/* Mobile menu touch fix */
+@media (max-width: 700px) {
+  .topbar { position: relative; z-index: 110; }
+  #menuToggle.menu-toggle {
+    display: inline-flex !important;
+    position: relative !important;
+    z-index: 112 !important;
+    pointer-events: auto !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer !important;
+  }
+  .sidebar { z-index: 111 !important; }
+  .menu-backdrop { z-index: 109; }
+}
