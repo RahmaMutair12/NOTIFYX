@@ -107,10 +107,15 @@ document.addEventListener("DOMContentLoaded", () => {
   // =====================================
 
   async function saveNotifications() {
-    if (!account || !settings.save) return;
+    if (!account) return;
     try {
       const collection = firestore.collection("users").doc(account.uid).collection("notifications");
+      const existing = await collection.get();
+      const keep = new Set(notifications.map(item => String(item.id)));
       const batch = firestore.batch();
+      existing.docs.forEach(doc => {
+        if (!keep.has(doc.id)) batch.delete(doc.ref);
+      });
       notifications.forEach(item => batch.set(collection.doc(String(item.id)), {
         app: String(item.app || ""), sender: String(item.sender || ""),
         message: String(item.message || ""), at: Number(item.at || Date.now()),
