@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -9,57 +8,35 @@
   <title>NOTIFYX | Smart Notification System</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .notifyx-logo {
-      width: 85px;
-      height: 85px;
-      object-fit: contain;
-      display: block;
-      border-radius: 50%;
-    }
-    .sidebar-brand .notifyx-logo {
-      width: 52px;
-      height: 52px;
-      flex: 0 0 52px;
-    }
-    .auth-brand .notifyx-logo {
-      margin: 0 auto 10px;
-    }
+    .notifyx-logo { width:85px; height:85px; object-fit:contain; display:block; border-radius:50%; }
+    .sidebar-brand .notifyx-logo { width:52px; height:52px; flex:0 0 52px; }
+    .auth-brand .notifyx-logo { margin:0 auto 10px; }
   </style>
 </head>
 <body>
-
   <!-- AUTHENTICATION -->
   <section id="authScreen" class="auth-screen">
     <div class="auth-card">
       <div class="brand auth-brand">
-        <img class="notifyx-logo" alt="NOTIFYX Logo">
+        <img class="notifyx-logo" src="" data-notifyx-logo="true" alt="NOTIFYX Logo">
         <h1>NOTIFYX</h1>
         <p>Your Notifications. One Smart Place.</p>
       </div>
-
       <div class="auth-tabs">
         <button class="auth-tab active" data-auth="login">تسجيل الدخول</button>
         <button class="auth-tab" data-auth="register">إنشاء حساب</button>
       </div>
-
       <form id="authForm">
         <label id="nameLabel" hidden>اسم المدير</label>
         <input id="authName" type="text" placeholder="اسم المدير" hidden>
-
         <label>البريد الإلكتروني</label>
         <input id="authEmail" type="email" placeholder="example@email.com" required>
-
         <label>كلمة المرور</label>
         <input id="authPassword" type="password" placeholder="كلمة المرور" required minlength="6">
-
-        <label class="show-password">
-          <input type="checkbox" id="showPassword"> إظهار كلمة المرور
-        </label>
-
+        <label class="show-password"><input type="checkbox" id="showPassword"> إظهار كلمة المرور</label>
         <p id="authError" class="auth-error"></p>
         <button id="authSubmit" type="submit" class="primary-btn">تسجيل الدخول</button>
       </form>
-
       <p class="auth-footer">NOTIFYX © 2026 — All Rights Reserved</p>
     </div>
   </section>
@@ -67,26 +44,16 @@
   <!-- MAIN APP -->
   <div id="app" class="app-layout" hidden>
     <aside class="sidebar">
-
       <div class="sidebar-brand">
-        <img class="notifyx-logo" alt="NOTIFYX Logo">
-        <div>
-          <h2>NOTIFYX</h2>
-          <small>SMART SYSTEM</small>
-        </div>
+        <img class="notifyx-logo" src="" data-notifyx-logo="true" alt="NOTIFYX Logo">
+        <div><h2>NOTIFYX</h2><small>SMART SYSTEM</small></div>
       </div>
-
       <div class="admin-profile">
         <div class="admin-avatar">N</div>
-        <div>
-          <strong id="adminName">مدير النظام</strong>
-          <small>Administrator</small>
-        </div>
+        <div><strong id="adminName">مدير النظام</strong><small>Administrator</small></div>
         <span class="online-dot"></span>
       </div>
-
       <p class="nav-heading">القائمة الرئيسية</p>
-
       <nav>
         <button class="nav-link active" data-page="dashboard"><span>⌂</span> الرئيسية</button>
         <button class="nav-link" data-page="notifications"><span>♧</span> مركز الإشعارات <b id="navCount">0</b></button>
@@ -95,7 +62,6 @@
         <button class="nav-link" data-page="analytics"><span>▥</span> الإحصائيات</button>
         <button class="nav-link" data-page="settings"><span>⚙</span> الإعدادات والخصوصية</button>
       </nav>
-
       <div class="sidebar-bottom">
         <div class="system-status"><span class="online-dot"></span> النظام يعمل بوضع العرض</div>
         <button id="logoutBtn" class="logout-btn">↪ تسجيل الخروج</button>
@@ -103,316 +69,87 @@
     </aside>
 
     <main class="main-content">
-
       <header class="topbar">
         <button id="menuToggle" class="icon-btn menu-toggle">☰</button>
-        <div>
-          <h2 id="pageTitle">لوحة التحكم</h2>
-          <p id="currentDate"></p>
-        </div>
+        <div><h2 id="pageTitle">لوحة التحكم</h2><p id="currentDate"></p></div>
         <div class="topbar-actions">
           <button id="topNotification" class="notification-bell">♧ <span id="topBadge">0</span></button>
           <div class="top-avatar">N</div>
         </div>
       </header>
 
-      <!-- DASHBOARD -->
       <section id="dashboard" class="page active-page">
-        <div class="welcome-banner">
-          <div>
-            <span class="eyebrow">WELCOME TO NOTIFYX</span>
-            <h1>مرحباً بك في عالم الإشعارات الذكية</h1>
-            <p>تابع جميع إشعاراتك ونظم رسائلك من مكان واحد.</p>
-            <button class="banner-btn" data-go="notifications">استكشف الإشعارات ←</button>
-          </div>
-          <div class="banner-symbol">N<span>X</span></div>
-        </div>
-
-        <div class="section-heading">
-          <div>
-            <h2>نظرة عامة</h2>
-            <p>ملخص حالة الإشعارات</p>
-          </div>
-          <button id="testNotification" class="outline-btn">+ إشعار تجريبي</button>
-        </div>
-
+        <div class="welcome-banner"><div>
+          <span class="eyebrow">WELCOME TO NOTIFYX</span>
+          <h1>مرحباً بك في عالم الإشعارات الذكية</h1>
+          <p>تابع جميع إشعاراتك ونظم رسائلك من مكان واحد.</p>
+          <button class="banner-btn" data-go="notifications">استكشف الإشعارات ←</button>
+        </div><div class="banner-symbol">N<span>X</span></div></div>
+        <div class="section-heading"><div><h2>نظرة عامة</h2><p>ملخص حالة الإشعارات</p></div><button id="testNotification" class="outline-btn">+ إشعار تجريبي</button></div>
         <div class="stats-grid">
-          <article class="stat-card">
-            <div class="stat-icon blue">♧</div>
-            <p>إجمالي الإشعارات</p>
-            <h2 id="totalCount">0</h2>
-            <small>جميع الإشعارات</small>
-          </article>
-
-          <article class="stat-card">
-            <div class="stat-icon cyan">◉</div>
-            <p>غير المقروءة</p>
-            <h2 id="unreadCount">0</h2>
-            <small>تحتاج إلى المتابعة</small>
-          </article>
-
-          <article class="stat-card">
-            <div class="stat-icon green">✓</div>
-            <p>المقروءة</p>
-            <h2 id="readCount">0</h2>
-            <small>تمت مراجعتها</small>
-          </article>
-
-          <article class="stat-card">
-            <div class="stat-icon purple">▤</div>
-            <p>مصادر الرسائل</p>
-            <h2 id="sourceCount">0</h2>
-            <small>مصادر مسجلة</small>
-          </article>
+          <article class="stat-card"><div class="stat-icon blue">♧</div><p>إجمالي الإشعارات</p><h2 id="totalCount">0</h2><small>جميع الإشعارات</small></article>
+          <article class="stat-card"><div class="stat-icon cyan">◉</div><p>غير المقروءة</p><h2 id="unreadCount">0</h2><small>تحتاج إلى المتابعة</small></article>
+          <article class="stat-card"><div class="stat-icon green">✓</div><p>المقروءة</p><h2 id="readCount">0</h2><small>تمت مراجعتها</small></article>
+          <article class="stat-card"><div class="stat-icon purple">▤</div><p>مصادر الرسائل</p><h2 id="sourceCount">0</h2><small>مصادر مسجلة</small></article>
         </div>
-
         <div class="dashboard-grid">
-          <section class="panel">
-            <div class="panel-heading">
-              <div>
-                <h3>أحدث الإشعارات</h3>
-                <p>آخر الرسائل المسجلة</p>
-              </div>
-              <button class="text-btn" data-go="notifications">عرض الكل</button>
-            </div>
-            <div id="recentList" class="notification-list"></div>
-          </section>
-
-          <section class="panel">
-            <div class="panel-heading">
-              <div>
-                <h3>مصادر الإشعارات</h3>
-                <p>توزيع الرسائل حسب المصدر</p>
-              </div>
-            </div>
-            <div id="sourceChart"></div>
-          </section>
+          <section class="panel"><div class="panel-heading"><div><h3>أحدث الإشعارات</h3><p>آخر الرسائل المسجلة</p></div><button class="text-btn" data-go="notifications">عرض الكل</button></div><div id="recentList" class="notification-list"></div></section>
+          <section class="panel"><div class="panel-heading"><div><h3>مصادر الإشعارات</h3><p>توزيع الرسائل حسب المصدر</p></div></div><div id="sourceChart"></div></section>
         </div>
-
-        <section class="panel quick-panel">
-          <div class="panel-heading">
-            <div>
-              <h3>التحكم السريع</h3>
-              <p>إدارة التنبيهات بسهولة</p>
-            </div>
-          </div>
-          <div class="quick-actions">
-            <button id="quickRead">✓ تعليم الكل كمقروء</button>
-            <button id="quickMute">♫ كتم الصوت</button>
-            <button id="quickPause">Ⅱ إيقاف التنبيهات</button>
-            <button id="quickTest">＋ اختبار إشعار</button>
-          </div>
+        <section class="panel quick-panel"><div class="panel-heading"><div><h3>التحكم السريع</h3><p>إدارة التنبيهات بسهولة</p></div></div>
+          <div class="quick-actions"><button id="quickRead">✓ تعليم الكل كمقروء</button><button id="quickMute">♫ كتم الصوت</button><button id="quickPause">Ⅱ إيقاف التنبيهات</button><button id="quickTest">＋ اختبار إشعار</button></div>
         </section>
       </section>
 
-      <!-- NOTIFICATIONS -->
       <section id="notifications" class="page">
-        <div class="page-intro">
-          <h1>مركز الإشعارات</h1>
-          <p>كل رسائلك وإشعاراتك في مكان واحد.</p>
+        <div class="page-intro"><h1>مركز الإشعارات</h1><p>كل رسائلك وإشعاراتك في مكان واحد.</p></div>
+        <section class="panel"><div class="filters">
+          <input id="searchInput" type="search" placeholder="ابحث باسم المرسل أو محتوى الرسالة...">
+          <select id="sourceFilter"><option value="all">جميع المصادر</option><option value="WhatsApp">WhatsApp</option><option value="Messages">Messages</option><option value="Telegram">Telegram</option><option value="Gmail">Gmail</option><option value="Vodafone Cash">Vodafone Cash</option><option value="Orange">Orange</option><option value="Etisalat">Etisalat</option></select>
+          <select id="statusFilter"><option value="all">جميع الحالات</option><option value="unread">غير مقروء</option><option value="read">مقروء</option></select>
         </div>
-
-        <section class="panel">
-          <div class="filters">
-            <input id="searchInput" type="search" placeholder="ابحث باسم المرسل أو محتوى الرسالة...">
-
-            <select id="sourceFilter">
-              <option value="all">جميع المصادر</option>
-              <option value="WhatsApp">WhatsApp</option>
-              <option value="Messages">Messages</option>
-              <option value="Telegram">Telegram</option>
-              <option value="Gmail">Gmail</option>
-              <option value="Vodafone Cash">Vodafone Cash</option>
-              <option value="Orange">Orange</option>
-              <option value="Etisalat">Etisalat</option>
-            </select>
-
-            <select id="statusFilter">
-              <option value="all">جميع الحالات</option>
-              <option value="unread">غير مقروء</option>
-              <option value="read">مقروء</option>
-            </select>
-          </div>
-
-          <div class="notification-toolbar">
-            <button id="readAll" class="outline-btn">✓ تعليم الكل كمقروء</button>
-            <button id="clear" class="danger-btn">حذف الكل</button>
-          </div>
-
-          <div id="notificationList" class="notification-list"></div>
-
-          <div id="emptyState" class="empty-state" hidden>
-            <div>♧</div>
-            <h3>لا توجد إشعارات</h3>
-            <p>لم يتم العثور على إشعارات مطابقة.</p>
-          </div>
+        <div class="notification-toolbar"><button id="readAll" class="outline-btn">✓ تعليم الكل كمقروء</button><button id="clear" class="danger-btn">حذف الكل</button></div>
+        <div id="notificationList" class="notification-list"></div>
+        <div id="emptyState" class="empty-state" hidden><div>♧</div><h3>لا توجد إشعارات</h3><p>لم يتم العثور على إشعارات مطابقة.</p></div>
         </section>
       </section>
 
-      <!-- SOURCES -->
-      <section id="sources" class="page">
-        <div class="page-intro">
-          <h1>مصادر الرسائل</h1>
-          <p>تعرف على مصادر الإشعارات المدعومة في نموذج العرض.</p>
-        </div>
-        <div id="sourceCards" class="sources-grid"></div>
-      </section>
+      <section id="sources" class="page"><div class="page-intro"><h1>مصادر الرسائل</h1><p>تعرف على مصادر الإشعارات المدعومة في نموذج العرض.</p></div><div id="sourceCards" class="sources-grid"></div></section>
 
-      <!-- PHONE -->
-      <section id="phone" class="page">
-        <div class="page-intro">
-          <h1>ربط الهاتف</h1>
-          <p>إعداد الاتصال بين الهاتف ولوحة التحكم.</p>
-        </div>
-
-        <section class="panel phone-panel">
-          <div class="phone-illustration">▯</div>
-          <h2>اتصال الهاتف</h2>
-          <p>هذه النسخة تعرض محاكاة لعملية الاتصال. استقبال إشعارات الهاتف الحقيقية يحتاج إلى تطبيق Android مساعد.</p>
-          <div id="phoneStatus" class="connection-status">غير متصل</div>
-
-          <div class="phone-actions">
-            <button id="connectPhone" class="primary-btn">بدء محاكاة الاتصال</button>
-            <button id="disconnectPhone" class="outline-btn">فصل الاتصال</button>
-          </div>
-
-          <div class="security-note">
-            <strong>🔒 الخصوصية أولاً</strong>
-            <p>لا يتم الوصول إلى رسائل الهاتف الحقيقية من هذه الصفحة. يجب منح الصلاحيات من خلال تطبيق Android مخصص.</p>
-          </div>
+      <section id="phone" class="page"><div class="page-intro"><h1>ربط الهاتف</h1><p>إعداد الاتصال بين الهاتف ولوحة التحكم.</p></div>
+        <section class="panel phone-panel"><div class="phone-illustration">▯</div><h2>اتصال الهاتف</h2><p>هذه النسخة تعرض محاكاة لعملية الاتصال. استقبال إشعارات الهاتف الحقيقية يحتاج إلى تطبيق Android مساعد.</p><div id="phoneStatus" class="connection-status">غير متصل</div>
+          <div class="phone-actions"><button id="connectPhone" class="primary-btn">بدء محاكاة الاتصال</button><button id="disconnectPhone" class="outline-btn">فصل الاتصال</button></div>
+          <div class="security-note"><strong>🔒 الخصوصية أولاً</strong><p>لا يتم الوصول إلى رسائل الهاتف الحقيقية من هذه الصفحة. يجب منح الصلاحيات من خلال تطبيق Android مخصص.</p></div>
         </section>
       </section>
 
-      <!-- ANALYTICS -->
-      <section id="analytics" class="page">
-        <div class="page-intro">
-          <h1>الإحصائيات والتحليلات</h1>
-          <p>تحليل بيانات الإشعارات المسجلة في النظام.</p>
-        </div>
+      <section id="analytics" class="page"><div class="page-intro"><h1>الإحصائيات والتحليلات</h1><p>تحليل بيانات الإشعارات المسجلة في النظام.</p></div>
+        <div class="stats-grid"><article class="stat-card"><div class="stat-icon blue">♧</div><p>إجمالي الرسائل</p><h2 id="analyticsTotal">0</h2></article><article class="stat-card"><div class="stat-icon green">✓</div><p>المقروءة</p><h2 id="analyticsRead">0</h2></article><article class="stat-card"><div class="stat-icon cyan">◉</div><p>غير المقروءة</p><h2 id="analyticsUnread">0</h2></article><article class="stat-card"><div class="stat-icon purple">▤</div><p>المصادر النشطة</p><h2 id="analyticsSources">0</h2></article></div>
+        <section class="panel"><div class="panel-heading"><div><h3>تحليل مصادر الإشعارات</h3><p>عدد الإشعارات المسجلة لكل مصدر</p></div></div><div id="analyticsChart"></div></section>
+      </section>
 
-        <div class="stats-grid">
-          <article class="stat-card">
-            <div class="stat-icon blue">♧</div>
-            <p>إجمالي الرسائل</p>
-            <h2 id="analyticsTotal">0</h2>
-          </article>
-
-          <article class="stat-card">
-            <div class="stat-icon green">✓</div>
-            <p>المقروءة</p>
-            <h2 id="analyticsRead">0</h2>
-          </article>
-
-          <article class="stat-card">
-            <div class="stat-icon cyan">◉</div>
-            <p>غير المقروءة</p>
-            <h2 id="analyticsUnread">0</h2>
-          </article>
-
-          <article class="stat-card">
-            <div class="stat-icon purple">▤</div>
-            <p>المصادر النشطة</p>
-            <h2 id="analyticsSources">0</h2>
-          </article>
-        </div>
-
-        <section class="panel">
-          <div class="panel-heading">
-            <div>
-              <h3>تحليل مصادر الإشعارات</h3>
-              <p>عدد الإشعارات المسجلة لكل مصدر</p>
-            </div>
-          </div>
-          <div id="analyticsChart"></div>
+      <section id="settings" class="page"><div class="page-intro"><h1>الإعدادات والخصوصية</h1><p>تحكم في تفضيلات النظام.</p></div>
+        <section class="panel settings-panel"><h3>إعدادات التنبيهات</h3>
+          <div class="setting-row"><div><strong>التنبيهات الصوتية</strong><p>تشغيل صوت عند وصول إشعار تجريبي.</p></div><label class="switch"><input type="checkbox" id="soundSetting" checked><span></span></label></div>
+          <div class="setting-row"><div><strong>الإشعارات المنبثقة</strong><p>عرض تنبيه داخل الموقع عند وصول إشعار تجريبي.</p></div><label class="switch"><input type="checkbox" id="alertsSetting" checked><span></span></label></div>
+          <div class="setting-row"><div><strong>حفظ بيانات العرض</strong><p>الاحتفاظ بالإشعارات التجريبية على هذا الجهاز.</p></div><label class="switch"><input type="checkbox" id="saveSetting" checked><span></span></label></div>
+          <hr><h3>إدارة البيانات</h3><button id="deleteData" class="danger-btn">حذف بيانات العرض المحفوظة</button>
+          <div class="security-note"><strong>معلومات الخصوصية</strong><p>هذه النسخة نموذج تجريبي محلي. لا تستخدم بيانات حقيقية أو كلمات مرور شخصية.</p></div>
         </section>
       </section>
 
-      <!-- SETTINGS -->
-      <section id="settings" class="page">
-        <div class="page-intro">
-          <h1>الإعدادات والخصوصية</h1>
-          <p>تحكم في تفضيلات النظام.</p>
-        </div>
-
-        <section class="panel settings-panel">
-          <h3>إعدادات التنبيهات</h3>
-
-          <div class="setting-row">
-            <div>
-              <strong>التنبيهات الصوتية</strong>
-              <p>تشغيل صوت عند وصول إشعار تجريبي.</p>
-            </div>
-            <label class="switch">
-              <input type="checkbox" id="soundSetting" checked>
-              <span></span>
-            </label>
-          </div>
-
-          <div class="setting-row">
-            <div>
-              <strong>الإشعارات المنبثقة</strong>
-              <p>عرض تنبيه داخل الموقع عند وصول إشعار تجريبي.</p>
-            </div>
-            <label class="switch">
-              <input type="checkbox" id="alertsSetting" checked>
-              <span></span>
-            </label>
-          </div>
-
-          <div class="setting-row">
-            <div>
-              <strong>حفظ بيانات العرض</strong>
-              <p>الاحتفاظ بالإشعارات التجريبية على هذا الجهاز.</p>
-            </div>
-            <label class="switch">
-              <input type="checkbox" id="saveSetting" checked>
-              <span></span>
-            </label>
-          </div>
-
-          <hr>
-          <h3>إدارة البيانات</h3>
-          <button id="deleteData" class="danger-btn">حذف بيانات العرض المحفوظة</button>
-
-          <div class="security-note">
-            <strong>معلومات الخصوصية</strong>
-            <p>هذه النسخة نموذج تجريبي محلي. لا تستخدم بيانات حقيقية أو كلمات مرور شخصية.</p>
-          </div>
-        </section>
-      </section>
-
-      <footer class="main-footer">
-        <div class="footer-logo">NOTIFYX <span>NX</span></div>
-        <p>Your Notifications. One Smart Place.</p>
-        <small>© 2026 NOTIFYX — Smart Notification Management</small>
-      </footer>
-
+      <footer class="main-footer"><div class="footer-logo">NOTIFYX <span>NX</span></div><p>Your Notifications. One Smart Place.</p><small>© 2026 NOTIFYX — Smart Notification Management</small></footer>
     </main>
   </div>
 
-  <!-- NOTIFICATION DETAILS -->
-  <div id="detailModal" class="modal" hidden>
-    <div class="modal-card">
-      <div class="modal-heading">
-        <h2>تفاصيل الإشعار</h2>
-        <button id="closeModal" class="icon-btn">✕</button>
-      </div>
-      <div id="detailContent"></div>
-    </div>
-  </div>
-
+  <div id="detailModal" class="modal" hidden><div class="modal-card"><div class="modal-heading"><h2>تفاصيل الإشعار</h2><button id="closeModal" class="icon-btn">✕</button></div><div id="detailContent"></div></div></div>
   <div id="toast" class="toast" hidden></div>
-
-  <!-- EMBEDDED ORIGINAL NOTIFYX LOGO -->
   <script>
-    const notifyxLogoData =
-      "data:image/webp;base64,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";
-
-    document.querySelectorAll(".notifyx-logo").forEach(function (logo) {
-      logo.src = notifyxLogoData;
+    const NOTIFYX_LOGO = "data:image/webp;base64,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";
+    document.querySelectorAll('[data-notifyx-logo="true"]').forEach(img => {
+      img.src = NOTIFYX_LOGO;
     });
   </script>
-
   <script src="script.js"></script>
 </body>
 </html>
