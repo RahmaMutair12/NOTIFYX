@@ -1,4 +1,4 @@
-package com.notifyx.mobile
+package com.pixelora.notifyx
 
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
