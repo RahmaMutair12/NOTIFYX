@@ -162,7 +162,7 @@
 
     <main class="main-content">
       <header class="topbar">
-        <button id="menuToggle" class="icon-btn menu-toggle">☰</button>
+        <button id="menuToggle" type="button" class="icon-btn menu-toggle" aria-label="فتح القائمة الرئيسية" aria-controls="notifyxSidebar" aria-expanded="false" onclick="(function(btn){var s=document.querySelector('.sidebar');if(!s)return;var open=!s.classList.contains('open');s.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));var b=document.querySelector('.menu-backdrop');if(b)b.classList.toggle('active',open)})(this)">☰</button>
         <div><h2 id="pageTitle">لوحة التحكم</h2><p id="currentDate"></p></div>
         <div class="topbar-actions">
           <button id="topNotification" class="notification-bell">♧ <span id="topBadge">0</span></button>
