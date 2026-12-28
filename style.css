@@ -1732,3 +1732,41 @@ select:focus-visible {
     height: 250px !important;
   }
 }
+
+
+/* =====================================
+   INTEGRATION STATUS + EXPORT
+===================================== */
+.integration-notice {
+  margin: 18px 0 22px;
+  padding: 15px 18px;
+  border: 1px solid #24518a;
+  border-radius: 16px;
+  background: linear-gradient(110deg, #102748, #0b1b32);
+  color: #c7dcf8;
+  line-height: 1.9;
+  font-size: 14px;
+}
+.integration-steps {
+  width: min(100%, 680px);
+  margin: 26px auto;
+  padding: 22px;
+  border: 1px solid #203c61;
+  border-radius: 18px;
+  background: #0b172a;
+  text-align: right;
+}
+.integration-steps h3 { color: #fff; margin: 0 0 12px; }
+.integration-steps ol { margin: 0; padding-right: 22px; color: #b9cbe3; line-height: 2; }
+.permission-status {
+  color: #9eb7d6;
+  font-size: 13px;
+  margin: 10px 0 18px;
+  line-height: 1.8;
+}
+#enableBrowserNotifications { white-space: nowrap; }
+@media (max-width: 560px) {
+  .integration-steps { padding: 16px; }
+  #enableBrowserNotifications { white-space: normal; }
+  .notification-toolbar { flex-wrap: wrap; }
+}
