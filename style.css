@@ -1716,3 +1716,19 @@ select:focus-visible {
     font-size: 18px;
   }
 }
+/* تكبير لوجو NOTIFYX */
+.auth-brand .notifyx-logo {
+  width: 230px !important;
+  height: 230px !important;
+  max-width: 85% !important;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 25px;
+}
+
+@media (max-width: 480px) {
+  .auth-brand .notifyx-logo {
+    width: 250px !important;
+    height: 250px !important;
+  }
+}
