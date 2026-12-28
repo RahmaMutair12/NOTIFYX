@@ -83,12 +83,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  let account = readStorage(STORAGE.account, null);
-
-  let notifications = readStorage(
-    STORAGE.notifications,
-    initialNotifications
-  );
+  let account = null;
+  let notifications = [];
+  let cloudUnsubscribe = null;
+  const firebaseAuth = firebase.auth();
+  const firestore = firebase.firestore();
 
   let settings = readStorage(STORAGE.settings, {
     sound:true,
@@ -107,13 +106,35 @@ document.addEventListener("DOMContentLoaded", () => {
   // SAVE DATA
   // =====================================
 
-  function saveNotifications() {
-    if (settings.save) {
-      localStorage.setItem(
-        STORAGE.notifications,
-        JSON.stringify(notifications)
-      );
+  async function saveNotifications() {
+    if (!account || !settings.save) return;
+    try {
+      const collection = firestore.collection("users").doc(account.uid).collection("notifications");
+      const batch = firestore.batch();
+      notifications.forEach(item => batch.set(collection.doc(String(item.id)), {
+        app: String(item.app || ""), sender: String(item.sender || ""),
+        message: String(item.message || ""), at: Number(item.at || Date.now()),
+        read: Boolean(item.read)
+      }, { merge: true }));
+      await batch.commit();
+    } catch (error) {
+      console.error("NOTIFYX cloud save failed", error);
+      toast("تعذر حفظ التغييرات على السحابة. راجعي اتصالك وقواعد Firestore.");
     }
+  }
+
+  function watchCloudNotifications() {
+    if (cloudUnsubscribe) cloudUnsubscribe();
+    if (!account) return;
+    cloudUnsubscribe = firestore.collection("users").doc(account.uid)
+      .collection("notifications").orderBy("at", "desc").limit(300)
+      .onSnapshot(snapshot => {
+        notifications = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        renderAll();
+      }, error => {
+        console.error("NOTIFYX cloud listener failed", error);
+        toast("تعذر تحميل إشعارات الحساب من Firestore.");
+      });
   }
 
   function saveSettings() {
@@ -170,36 +191,24 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =====================================
-  // LOGIN AND REGISTER
+  // FIREBASE AUTHENTICATION
   // =====================================
 
   function setAuthMode(mode) {
     authMode = mode;
-
     document.querySelectorAll(".auth-tab").forEach(tab => {
-      tab.classList.toggle(
-        "active",
-        tab.dataset.auth === mode
-      );
+      tab.classList.toggle("active", tab.dataset.auth === mode);
     });
-
     const registering = mode === "register";
-
     $("nameLabel").hidden = !registering;
     $("authName").hidden = !registering;
     $("authName").required = registering;
-
-    $("authSubmit").textContent = registering
-      ? "إنشاء الحساب"
-      : "تسجيل الدخول";
-
+    $("authSubmit").textContent = registering ? "إنشاء الحساب" : "تسجيل الدخول";
     $("authError").textContent = "";
   }
 
   document.querySelectorAll(".auth-tab").forEach(tab => {
-    tab.addEventListener("click", () => {
-      setAuthMode(tab.dataset.auth);
-    });
+    tab.addEventListener("click", () => setAuthMode(tab.dataset.auth));
   });
 
   function showAuth() {
@@ -210,88 +219,75 @@ document.addEventListener("DOMContentLoaded", () => {
   function showApp() {
     $("authScreen").hidden = true;
     $("app").hidden = false;
-
-    $("adminName").textContent =
-      account?.name || "مدير NOTIFYX";
-
+    $("adminName").textContent = account?.name || account?.email || "مدير NOTIFYX";
+    watchCloudNotifications();
     renderAll();
     updateSettingsUI();
     updateDate();
   }
 
-  $("authForm").addEventListener("submit", event => {
+  $("authForm").addEventListener("submit", async event => {
     event.preventDefault();
-
+    $("authSubmit").disabled = true;
+    $("authError").textContent = "";
     const email = $("authEmail").value.trim().toLowerCase();
     const password = $("authPassword").value;
     const name = $("authName").value.trim();
-
-    if (authMode === "register") {
-
-      if (name.length < 2) {
-        $("authError").textContent =
-          "يرجى إدخال اسم صحيح.";
-        return;
+    try {
+      let credential;
+      if (authMode === "register") {
+        if (name.length < 2) throw new Error("يرجى إدخال اسم صحيح.");
+        credential = await firebaseAuth.createUserWithEmailAndPassword(email, password);
+        await credential.user.updateProfile({ displayName: name });
+        await firestore.collection("users").doc(credential.user.uid).set({
+          name: name, email: email, createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+      } else {
+        credential = await firebaseAuth.signInWithEmailAndPassword(email, password);
       }
-
-      if (account) {
-        $("authError").textContent =
-          "يوجد حساب مسجل على هذا الجهاز. استخدمي تسجيل الدخول.";
-        return;
-      }
-
-      account = {name,email,password};
-
-      localStorage.setItem(
-        STORAGE.account,
-        JSON.stringify(account)
-      );
-
-    } else {
-
-      const demo =
-        email === "demo@notifyx.com" &&
-        password === "Notifyx123";
-
-      const saved =
-        account &&
-        email === account.email &&
-        password === account.password;
-
-      if (!demo && !saved) {
-        $("authError").textContent =
-          "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
-        return;
-      }
-
-      if (demo && !account) {
-        account = {
-          name:"مدير NOTIFYX",
-          email,
-          password
-        };
-
-        localStorage.setItem(
-          STORAGE.account,
-          JSON.stringify(account)
-        );
-      }
+      account = { uid: credential.user.uid, name: credential.user.displayName || name || credential.user.email, email: credential.user.email };
+      $("authPassword").value = "";
+      showApp();
+      toast("تم تسجيل الدخول بحساب Firebase.");
+    } catch (error) {
+      const messages = {
+        "auth/email-already-in-use":"هذا البريد مسجل بالفعل. سجّلي الدخول.",
+        "auth/invalid-email":"صيغة البريد الإلكتروني غير صحيحة.",
+        "auth/weak-password":"كلمة المرور يجب أن تكون 6 أحرف على الأقل.",
+        "auth/user-not-found":"لا يوجد حساب بهذا البريد.",
+        "auth/wrong-password":"كلمة المرور غير صحيحة.",
+        "auth/invalid-credential":"البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+        "auth/network-request-failed":"تحققي من اتصال الإنترنت."
+      };
+      $("authError").textContent = messages[error.code] || error.message || "تعذر تسجيل الدخول.";
+    } finally {
+      $("authSubmit").disabled = false;
     }
-
-    $("authPassword").value = "";
-    $("authError").textContent = "";
-
-    showApp();
-    toast("مرحباً بك في NOTIFYX");
   });
 
   $("showPassword").addEventListener("change", event => {
-    $("authPassword").type =
-      event.target.checked ? "text" : "password";
+    $("authPassword").type = event.target.checked ? "text" : "password";
   });
 
-  $("logoutBtn").addEventListener("click", () => {
-    if (confirm("هل تريد تسجيل الخروج؟")) {
+  $("logoutBtn").addEventListener("click", async () => {
+    if (!confirm("هل تريد تسجيل الخروج؟")) return;
+    if (cloudUnsubscribe) cloudUnsubscribe();
+    cloudUnsubscribe = null;
+    await firebaseAuth.signOut();
+    account = null;
+    notifications = [];
+    showAuth();
+  });
+
+  firebaseAuth.onAuthStateChanged(user => {
+    if (user) {
+      account = { uid: user.uid, name: user.displayName || user.email, email: user.email };
+      showApp();
+    } else {
+      account = null;
+      notifications = [];
+      if (cloudUnsubscribe) cloudUnsubscribe();
+      cloudUnsubscribe = null;
       showAuth();
     }
   });
@@ -1154,6 +1150,5 @@ document.addEventListener("DOMContentLoaded", () => {
   // =====================================
 
   setAuthMode("login");
-  showAuth();
 
 });
