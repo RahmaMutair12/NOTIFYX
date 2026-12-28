@@ -374,7 +374,7 @@ document.addEventListener("DOMContentLoaded", () => {
   menuToggle?.setAttribute("aria-expanded", "false");
   sidebar?.setAttribute("id", "notifyxSidebar");
   menuToggle?.setAttribute("aria-label", "فتح القائمة الرئيسية");
-  menuToggle?.addEventListener("click", toggleMobileMenu);
+  // Click is handled inline on the button as a reliable mobile fallback.
 
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") closeMobileMenu();
