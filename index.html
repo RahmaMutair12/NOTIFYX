@@ -244,6 +244,21 @@
       img.src = NOTIFYX_LOGO;
     });
   </script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyC90t4aMV5W6ybyPcg5rIZGgYJh5AlCWpA",
+      authDomain: "notifyx-c2627.firebaseapp.com",
+      projectId: "notifyx-c2627",
+      storageBucket: "notifyx-c2627.firebasestorage.app",
+      messagingSenderId: "1015585330757",
+      appId: "1:1015585330757:web:b209673aa979e6087d752c",
+      measurementId: "G-JGZ9PYVLHP"
+    };
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+  </script>
   <script src="script.js"></script>
 </body>
 </html>
