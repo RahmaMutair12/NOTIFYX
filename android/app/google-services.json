@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "1015585330757",
+    "project_id": "notifyx-c2627",
+    "storage_bucket": "notifyx-c2627.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1015585330757:android:4fe68ccd6a7469f87d752c",
+        "android_client_info": {
+          "package_name": "com.pixelora.notifyx"
+        }
+      },
+      "api_key": [
+        {
+          "current_key": "AIzaSyDYjjKIbbojOYwK4colK8Vi8hX9lQ7KMLM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1015585330757:android:4fe68ccd6a7469f87d752c",
+        "android_client_info": {
+          "package_name": "com.rahma.notifyx"
+        }
+      },
+      "api_key": [
+        {
+          "current_key": "AIzaSyDYjjKIbbojOYwK4colK8Vi8hX9lQ7KMLM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
