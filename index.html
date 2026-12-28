@@ -27,31 +27,39 @@
   </style>
 </head>
 <body>
+
   <!-- AUTHENTICATION -->
   <section id="authScreen" class="auth-screen">
     <div class="auth-card">
       <div class="brand auth-brand">
-        <img class="notifyx-logo" src="data:image/webp;base64,{{LOGO_BASE64}}" alt="NOTIFYX Logo">
+        <img class="notifyx-logo" alt="NOTIFYX Logo">
         <h1>NOTIFYX</h1>
         <p>Your Notifications. One Smart Place.</p>
       </div>
+
       <div class="auth-tabs">
         <button class="auth-tab active" data-auth="login">تسجيل الدخول</button>
         <button class="auth-tab" data-auth="register">إنشاء حساب</button>
       </div>
+
       <form id="authForm">
         <label id="nameLabel" hidden>اسم المدير</label>
         <input id="authName" type="text" placeholder="اسم المدير" hidden>
+
         <label>البريد الإلكتروني</label>
         <input id="authEmail" type="email" placeholder="example@email.com" required>
+
         <label>كلمة المرور</label>
         <input id="authPassword" type="password" placeholder="كلمة المرور" required minlength="6">
+
         <label class="show-password">
           <input type="checkbox" id="showPassword"> إظهار كلمة المرور
         </label>
+
         <p id="authError" class="auth-error"></p>
         <button id="authSubmit" type="submit" class="primary-btn">تسجيل الدخول</button>
       </form>
+
       <p class="auth-footer">NOTIFYX © 2026 — All Rights Reserved</p>
     </div>
   </section>
@@ -59,16 +67,26 @@
   <!-- MAIN APP -->
   <div id="app" class="app-layout" hidden>
     <aside class="sidebar">
+
       <div class="sidebar-brand">
-        <img class="notifyx-logo" src="data:image/webp;base64,{{LOGO_BASE64}}" alt="NOTIFYX Logo">
-        <div><h2>NOTIFYX</h2><small>SMART SYSTEM</small></div>
+        <img class="notifyx-logo" alt="NOTIFYX Logo">
+        <div>
+          <h2>NOTIFYX</h2>
+          <small>SMART SYSTEM</small>
+        </div>
       </div>
+
       <div class="admin-profile">
         <div class="admin-avatar">N</div>
-        <div><strong id="adminName">مدير النظام</strong><small>Administrator</small></div>
+        <div>
+          <strong id="adminName">مدير النظام</strong>
+          <small>Administrator</small>
+        </div>
         <span class="online-dot"></span>
       </div>
+
       <p class="nav-heading">القائمة الرئيسية</p>
+
       <nav>
         <button class="nav-link active" data-page="dashboard"><span>⌂</span> الرئيسية</button>
         <button class="nav-link" data-page="notifications"><span>♧</span> مركز الإشعارات <b id="navCount">0</b></button>
@@ -77,6 +95,7 @@
         <button class="nav-link" data-page="analytics"><span>▥</span> الإحصائيات</button>
         <button class="nav-link" data-page="settings"><span>⚙</span> الإعدادات والخصوصية</button>
       </nav>
+
       <div class="sidebar-bottom">
         <div class="system-status"><span class="online-dot"></span> النظام يعمل بوضع العرض</div>
         <button id="logoutBtn" class="logout-btn">↪ تسجيل الخروج</button>
@@ -84,15 +103,20 @@
     </aside>
 
     <main class="main-content">
+
       <header class="topbar">
         <button id="menuToggle" class="icon-btn menu-toggle">☰</button>
-        <div><h2 id="pageTitle">لوحة التحكم</h2><p id="currentDate"></p></div>
+        <div>
+          <h2 id="pageTitle">لوحة التحكم</h2>
+          <p id="currentDate"></p>
+        </div>
         <div class="topbar-actions">
           <button id="topNotification" class="notification-bell">♧ <span id="topBadge">0</span></button>
           <div class="top-avatar">N</div>
         </div>
       </header>
 
+      <!-- DASHBOARD -->
       <section id="dashboard" class="page active-page">
         <div class="welcome-banner">
           <div>
@@ -103,31 +127,75 @@
           </div>
           <div class="banner-symbol">N<span>X</span></div>
         </div>
+
         <div class="section-heading">
-          <div><h2>نظرة عامة</h2><p>ملخص حالة الإشعارات</p></div>
+          <div>
+            <h2>نظرة عامة</h2>
+            <p>ملخص حالة الإشعارات</p>
+          </div>
           <button id="testNotification" class="outline-btn">+ إشعار تجريبي</button>
         </div>
+
         <div class="stats-grid">
-          <article class="stat-card"><div class="stat-icon blue">♧</div><p>إجمالي الإشعارات</p><h2 id="totalCount">0</h2><small>جميع الإشعارات</small></article>
-          <article class="stat-card"><div class="stat-icon cyan">◉</div><p>غير المقروءة</p><h2 id="unreadCount">0</h2><small>تحتاج إلى المتابعة</small></article>
-          <article class="stat-card"><div class="stat-icon green">✓</div><p>المقروءة</p><h2 id="readCount">0</h2><small>تمت مراجعتها</small></article>
-          <article class="stat-card"><div class="stat-icon purple">▤</div><p>مصادر الرسائل</p><h2 id="sourceCount">0</h2><small>مصادر مسجلة</small></article>
+          <article class="stat-card">
+            <div class="stat-icon blue">♧</div>
+            <p>إجمالي الإشعارات</p>
+            <h2 id="totalCount">0</h2>
+            <small>جميع الإشعارات</small>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon cyan">◉</div>
+            <p>غير المقروءة</p>
+            <h2 id="unreadCount">0</h2>
+            <small>تحتاج إلى المتابعة</small>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon green">✓</div>
+            <p>المقروءة</p>
+            <h2 id="readCount">0</h2>
+            <small>تمت مراجعتها</small>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon purple">▤</div>
+            <p>مصادر الرسائل</p>
+            <h2 id="sourceCount">0</h2>
+            <small>مصادر مسجلة</small>
+          </article>
         </div>
+
         <div class="dashboard-grid">
           <section class="panel">
             <div class="panel-heading">
-              <div><h3>أحدث الإشعارات</h3><p>آخر الرسائل المسجلة</p></div>
+              <div>
+                <h3>أحدث الإشعارات</h3>
+                <p>آخر الرسائل المسجلة</p>
+              </div>
               <button class="text-btn" data-go="notifications">عرض الكل</button>
             </div>
             <div id="recentList" class="notification-list"></div>
           </section>
+
           <section class="panel">
-            <div class="panel-heading"><div><h3>مصادر الإشعارات</h3><p>توزيع الرسائل حسب المصدر</p></div></div>
+            <div class="panel-heading">
+              <div>
+                <h3>مصادر الإشعارات</h3>
+                <p>توزيع الرسائل حسب المصدر</p>
+              </div>
+            </div>
             <div id="sourceChart"></div>
           </section>
         </div>
+
         <section class="panel quick-panel">
-          <div class="panel-heading"><div><h3>التحكم السريع</h3><p>إدارة التنبيهات بسهولة</p></div></div>
+          <div class="panel-heading">
+            <div>
+              <h3>التحكم السريع</h3>
+              <p>إدارة التنبيهات بسهولة</p>
+            </div>
+          </div>
           <div class="quick-actions">
             <button id="quickRead">✓ تعليم الكل كمقروء</button>
             <button id="quickMute">♫ كتم الصوت</button>
@@ -137,11 +205,17 @@
         </section>
       </section>
 
+      <!-- NOTIFICATIONS -->
       <section id="notifications" class="page">
-        <div class="page-intro"><h1>مركز الإشعارات</h1><p>كل رسائلك وإشعاراتك في مكان واحد.</p></div>
+        <div class="page-intro">
+          <h1>مركز الإشعارات</h1>
+          <p>كل رسائلك وإشعاراتك في مكان واحد.</p>
+        </div>
+
         <section class="panel">
           <div class="filters">
             <input id="searchInput" type="search" placeholder="ابحث باسم المرسل أو محتوى الرسالة...">
+
             <select id="sourceFilter">
               <option value="all">جميع المصادر</option>
               <option value="WhatsApp">WhatsApp</option>
@@ -152,39 +226,56 @@
               <option value="Orange">Orange</option>
               <option value="Etisalat">Etisalat</option>
             </select>
+
             <select id="statusFilter">
               <option value="all">جميع الحالات</option>
               <option value="unread">غير مقروء</option>
               <option value="read">مقروء</option>
             </select>
           </div>
+
           <div class="notification-toolbar">
             <button id="readAll" class="outline-btn">✓ تعليم الكل كمقروء</button>
             <button id="clear" class="danger-btn">حذف الكل</button>
           </div>
+
           <div id="notificationList" class="notification-list"></div>
+
           <div id="emptyState" class="empty-state" hidden>
-            <div>♧</div><h3>لا توجد إشعارات</h3><p>لم يتم العثور على إشعارات مطابقة.</p>
+            <div>♧</div>
+            <h3>لا توجد إشعارات</h3>
+            <p>لم يتم العثور على إشعارات مطابقة.</p>
           </div>
         </section>
       </section>
 
+      <!-- SOURCES -->
       <section id="sources" class="page">
-        <div class="page-intro"><h1>مصادر الرسائل</h1><p>تعرف على مصادر الإشعارات المدعومة في نموذج العرض.</p></div>
+        <div class="page-intro">
+          <h1>مصادر الرسائل</h1>
+          <p>تعرف على مصادر الإشعارات المدعومة في نموذج العرض.</p>
+        </div>
         <div id="sourceCards" class="sources-grid"></div>
       </section>
 
+      <!-- PHONE -->
       <section id="phone" class="page">
-        <div class="page-intro"><h1>ربط الهاتف</h1><p>إعداد الاتصال بين الهاتف ولوحة التحكم.</p></div>
+        <div class="page-intro">
+          <h1>ربط الهاتف</h1>
+          <p>إعداد الاتصال بين الهاتف ولوحة التحكم.</p>
+        </div>
+
         <section class="panel phone-panel">
           <div class="phone-illustration">▯</div>
           <h2>اتصال الهاتف</h2>
           <p>هذه النسخة تعرض محاكاة لعملية الاتصال. استقبال إشعارات الهاتف الحقيقية يحتاج إلى تطبيق Android مساعد.</p>
           <div id="phoneStatus" class="connection-status">غير متصل</div>
+
           <div class="phone-actions">
             <button id="connectPhone" class="primary-btn">بدء محاكاة الاتصال</button>
             <button id="disconnectPhone" class="outline-btn">فصل الاتصال</button>
           </div>
+
           <div class="security-note">
             <strong>🔒 الخصوصية أولاً</strong>
             <p>لا يتم الوصول إلى رسائل الهاتف الحقيقية من هذه الصفحة. يجب منح الصلاحيات من خلال تطبيق Android مخصص.</p>
@@ -192,39 +283,97 @@
         </section>
       </section>
 
+      <!-- ANALYTICS -->
       <section id="analytics" class="page">
-        <div class="page-intro"><h1>الإحصائيات والتحليلات</h1><p>تحليل بيانات الإشعارات المسجلة في النظام.</p></div>
-        <div class="stats-grid">
-          <article class="stat-card"><div class="stat-icon blue">♧</div><p>إجمالي الرسائل</p><h2 id="analyticsTotal">0</h2></article>
-          <article class="stat-card"><div class="stat-icon green">✓</div><p>المقروءة</p><h2 id="analyticsRead">0</h2></article>
-          <article class="stat-card"><div class="stat-icon cyan">◉</div><p>غير المقروءة</p><h2 id="analyticsUnread">0</h2></article>
-          <article class="stat-card"><div class="stat-icon purple">▤</div><p>المصادر النشطة</p><h2 id="analyticsSources">0</h2></article>
+        <div class="page-intro">
+          <h1>الإحصائيات والتحليلات</h1>
+          <p>تحليل بيانات الإشعارات المسجلة في النظام.</p>
         </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon blue">♧</div>
+            <p>إجمالي الرسائل</p>
+            <h2 id="analyticsTotal">0</h2>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon green">✓</div>
+            <p>المقروءة</p>
+            <h2 id="analyticsRead">0</h2>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon cyan">◉</div>
+            <p>غير المقروءة</p>
+            <h2 id="analyticsUnread">0</h2>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon purple">▤</div>
+            <p>المصادر النشطة</p>
+            <h2 id="analyticsSources">0</h2>
+          </article>
+        </div>
+
         <section class="panel">
-          <div class="panel-heading"><div><h3>تحليل مصادر الإشعارات</h3><p>عدد الإشعارات المسجلة لكل مصدر</p></div></div>
+          <div class="panel-heading">
+            <div>
+              <h3>تحليل مصادر الإشعارات</h3>
+              <p>عدد الإشعارات المسجلة لكل مصدر</p>
+            </div>
+          </div>
           <div id="analyticsChart"></div>
         </section>
       </section>
 
+      <!-- SETTINGS -->
       <section id="settings" class="page">
-        <div class="page-intro"><h1>الإعدادات والخصوصية</h1><p>تحكم في تفضيلات النظام.</p></div>
+        <div class="page-intro">
+          <h1>الإعدادات والخصوصية</h1>
+          <p>تحكم في تفضيلات النظام.</p>
+        </div>
+
         <section class="panel settings-panel">
           <h3>إعدادات التنبيهات</h3>
+
           <div class="setting-row">
-            <div><strong>التنبيهات الصوتية</strong><p>تشغيل صوت عند وصول إشعار تجريبي.</p></div>
-            <label class="switch"><input type="checkbox" id="soundSetting" checked><span></span></label>
+            <div>
+              <strong>التنبيهات الصوتية</strong>
+              <p>تشغيل صوت عند وصول إشعار تجريبي.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="soundSetting" checked>
+              <span></span>
+            </label>
           </div>
+
           <div class="setting-row">
-            <div><strong>الإشعارات المنبثقة</strong><p>عرض تنبيه داخل الموقع عند وصول إشعار تجريبي.</p></div>
-            <label class="switch"><input type="checkbox" id="alertsSetting" checked><span></span></label>
+            <div>
+              <strong>الإشعارات المنبثقة</strong>
+              <p>عرض تنبيه داخل الموقع عند وصول إشعار تجريبي.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="alertsSetting" checked>
+              <span></span>
+            </label>
           </div>
+
           <div class="setting-row">
-            <div><strong>حفظ بيانات العرض</strong><p>الاحتفاظ بالإشعارات التجريبية على هذا الجهاز.</p></div>
-            <label class="switch"><input type="checkbox" id="saveSetting" checked><span></span></label>
+            <div>
+              <strong>حفظ بيانات العرض</strong>
+              <p>الاحتفاظ بالإشعارات التجريبية على هذا الجهاز.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="saveSetting" checked>
+              <span></span>
+            </label>
           </div>
+
           <hr>
           <h3>إدارة البيانات</h3>
           <button id="deleteData" class="danger-btn">حذف بيانات العرض المحفوظة</button>
+
           <div class="security-note">
             <strong>معلومات الخصوصية</strong>
             <p>هذه النسخة نموذج تجريبي محلي. لا تستخدم بيانات حقيقية أو كلمات مرور شخصية.</p>
@@ -237,16 +386,33 @@
         <p>Your Notifications. One Smart Place.</p>
         <small>© 2026 NOTIFYX — Smart Notification Management</small>
       </footer>
+
     </main>
   </div>
 
+  <!-- NOTIFICATION DETAILS -->
   <div id="detailModal" class="modal" hidden>
     <div class="modal-card">
-      <div class="modal-heading"><h2>تفاصيل الإشعار</h2><button id="closeModal" class="icon-btn">✕</button></div>
+      <div class="modal-heading">
+        <h2>تفاصيل الإشعار</h2>
+        <button id="closeModal" class="icon-btn">✕</button>
+      </div>
       <div id="detailContent"></div>
     </div>
   </div>
+
   <div id="toast" class="toast" hidden></div>
+
+  <!-- EMBEDDED ORIGINAL NOTIFYX LOGO -->
+  <script>
+    const notifyxLogoData =
+      "data:image/webp;base64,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";
+
+    document.querySelectorAll(".notifyx-logo").forEach(function (logo) {
+      logo.src = notifyxLogoData;
+    });
+  </script>
+
   <script src="script.js"></script>
 </body>
 </html>
