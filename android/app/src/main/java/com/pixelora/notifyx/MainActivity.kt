@@ -75,7 +75,7 @@ class MainActivity : Activity() {
 
     private fun showMainControls() {
         authPanel.removeAllViews()
-        authPanel.addView(label("الحساب: \${auth.currentUser?.email ?: ""}"))
+        authPanel.addView(label("الحساب: ${auth.currentUser?.email ?: ""}"))
         authPanel.addView(action("إعداد صلاحية الوصول للإشعارات") { startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) })
         authPanel.addView(action("تسجيل الخروج") {
             auth.signOut(); prefs.edit().putBoolean(NotificationCaptureService.KEY_SYNC, false).apply(); render()
@@ -87,13 +87,13 @@ class MainActivity : Activity() {
         if (!::content.isInitialized) return
         content.removeAllViews()
         val data = try { JSONArray(prefs.getString(NotificationCaptureService.KEY_ITEMS, "[]")) } catch (_: Exception) { JSONArray() }
-        content.addView(label("الإشعارات المحفوظة محليًا: \${data.length()}"))
+        content.addView(label("الإشعارات المحفوظة محليًا: ${data.length()}"))
         content.addView(label(if (prefs.getBoolean(NotificationCaptureService.KEY_SYNC, false)) "المزامنة السحابية مفعّلة بموافقتك." else "المزامنة السحابية متوقفة."))
         content.addView(action("تحديث القائمة") { showNotifications() })
         content.addView(action("حذف السجل المحلي") { prefs.edit().remove(NotificationCaptureService.KEY_ITEMS).apply(); showNotifications() })
         for (i in data.length() - 1 downTo 0) {
             val item = data.optJSONObject(i) ?: continue
-            content.addView(label("\${item.optString("app")}\n\${item.optString("title")}\n\${item.optString("text")}\n\${item.optString("time")}"))
+            content.addView(label("${item.optString("app")}\n${item.optString("title")}\n${item.optString("text")}\n${item.optString("time")}"))
         }
     }
 }
