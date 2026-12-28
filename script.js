@@ -327,7 +327,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     $("pageTitle").textContent = pageNames[page];
 
-    document.querySelector(".sidebar")?.classList.remove("open");
+    closeMobileMenu();
 
     if (page === "notifications") renderNotifications();
     if (page === "sources") renderSources();
@@ -346,8 +346,42 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  $("menuToggle").addEventListener("click", () => {
-    $("sidebar").classList.toggle("open");
+  // Mobile navigation: use the actual sidebar element (it has a class, not an id).
+  const sidebar = document.querySelector(".sidebar");
+  const menuToggle = $("menuToggle");
+  const menuBackdrop = document.createElement("button");
+  menuBackdrop.type = "button";
+  menuBackdrop.className = "menu-backdrop";
+  menuBackdrop.setAttribute("aria-label", "إغلاق القائمة");
+  menuBackdrop.addEventListener("click", closeMobileMenu);
+  document.body.appendChild(menuBackdrop);
+
+  function closeMobileMenu() {
+    sidebar?.classList.remove("open");
+    menuBackdrop.classList.remove("active");
+    menuToggle?.setAttribute("aria-expanded", "false");
+  }
+
+  function toggleMobileMenu() {
+    if (!sidebar) return;
+    const opening = !sidebar.classList.contains("open");
+    sidebar.classList.toggle("open", opening);
+    menuBackdrop.classList.toggle("active", opening);
+    menuToggle?.setAttribute("aria-expanded", String(opening));
+  }
+
+  menuToggle?.setAttribute("aria-controls", "notifyxSidebar");
+  menuToggle?.setAttribute("aria-expanded", "false");
+  sidebar?.setAttribute("id", "notifyxSidebar");
+  menuToggle?.setAttribute("aria-label", "فتح القائمة الرئيسية");
+  menuToggle?.addEventListener("click", toggleMobileMenu);
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMobileMenu();
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 700) closeMobileMenu();
   });
 
   $("topNotification").addEventListener("click", () => {
