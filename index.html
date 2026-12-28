@@ -200,18 +200,19 @@
           <select id="sourceFilter"><option value="all">جميع المصادر</option><option value="WhatsApp">WhatsApp</option><option value="Messages">Messages</option><option value="Telegram">Telegram</option><option value="Gmail">Gmail</option><option value="Vodafone Cash">Vodafone Cash</option><option value="Orange">Orange</option><option value="Etisalat">Etisalat</option></select>
           <select id="statusFilter"><option value="all">جميع الحالات</option><option value="unread">غير مقروء</option><option value="read">مقروء</option></select>
         </div>
-        <div class="notification-toolbar"><button id="readAll" class="outline-btn">✓ تعليم الكل كمقروء</button><button id="clear" class="danger-btn">حذف الكل</button></div>
+        <div class="notification-toolbar"><button id="readAll" class="outline-btn">✓ تعليم الكل كمقروء</button><button id="exportNotifications" class="outline-btn">⇩ تصدير الرسائل</button><button id="clear" class="danger-btn">حذف الكل</button></div>
         <div id="notificationList" class="notification-list"></div>
         <div id="emptyState" class="empty-state" hidden><div>♧</div><h3>لا توجد إشعارات</h3><p>لم يتم العثور على إشعارات مطابقة.</p></div>
         </section>
       </section>
 
-      <section id="sources" class="page"><div class="page-intro"><h1>مصادر الرسائل</h1><p>تعرف على مصادر الإشعارات المدعومة في نموذج العرض.</p></div><div id="sourceCards" class="sources-grid"></div></section>
+      <section id="sources" class="page"><div class="page-intro"><h1>مصادر الرسائل</h1><p>قائمة المصادر التي يمكن تجهيز تكاملاتها. ظهور المصدر هنا لا يعني أنه متصل بحسابك.</p></div><div class="integration-notice">ℹ️ المصادر التالية معروضة في واجهة NOTIFYX فقط. تفعيل استقبال الرسائل الحقيقية يحتاج إلى ربط رسمي أو تطبيق Android مساعد وخادم آمن.</div><div id="sourceCards" class="sources-grid"></div></section>
 
       <section id="phone" class="page"><div class="page-intro"><h1>ربط الهاتف</h1><p>إعداد الاتصال بين الهاتف ولوحة التحكم.</p></div>
         <section class="panel phone-panel"><div class="phone-illustration">▯</div><h2>اتصال الهاتف</h2><p>هذه النسخة تعرض محاكاة لعملية الاتصال. استقبال إشعارات الهاتف الحقيقية يحتاج إلى تطبيق Android مساعد.</p><div id="phoneStatus" class="connection-status">غير متصل</div>
-          <div class="phone-actions"><button id="connectPhone" class="primary-btn">بدء محاكاة الاتصال</button><button id="disconnectPhone" class="outline-btn">فصل الاتصال</button></div>
-          <div class="security-note"><strong>🔒 الخصوصية أولاً</strong><p>لا يتم الوصول إلى رسائل الهاتف الحقيقية من هذه الصفحة. يجب منح الصلاحيات من خلال تطبيق Android مخصص.</p></div>
+          <div class="phone-actions"><button id="connectPhone" class="primary-btn">اختبار واجهة الاتصال</button><button id="disconnectPhone" class="outline-btn">فصل الاختبار</button></div>
+          <div class="integration-steps"><h3>ما المطلوب للربط الحقيقي؟</h3><ol><li>تطبيق Android مساعد يطلب صلاحية الوصول إلى الإشعارات بموافقة صاحب الهاتف.</li><li>خدمة آمنة ترسل الإشعارات إلى حسابك بعد التحقق من الهوية.</li><li>اتصال مشفر بين التطبيق ولوحة NOTIFYX.</li><li>إعدادات واضحة لإيقاف المشاركة وحذف البيانات في أي وقت.</li></ol></div>
+          <div class="security-note"><strong>🔒 الخصوصية أولاً</strong><p>الموقع الحالي لا يقرأ SMS أو إشعارات التطبيقات ولا يتصل بـ Vodafone Cash أو Orange أو Etisalat. زر الاختبار يغيّر حالة العرض فقط، ولا ينشئ اتصالًا حقيقيًا.</p></div>
         </section>
       </section>
 
@@ -223,7 +224,8 @@
       <section id="settings" class="page"><div class="page-intro"><h1>الإعدادات والخصوصية</h1><p>تحكم في تفضيلات النظام.</p></div>
         <section class="panel settings-panel"><h3>إعدادات التنبيهات</h3>
           <div class="setting-row"><div><strong>التنبيهات الصوتية</strong><p>تشغيل صوت عند وصول إشعار تجريبي.</p></div><label class="switch"><input type="checkbox" id="soundSetting" checked><span></span></label></div>
-          <div class="setting-row"><div><strong>الإشعارات المنبثقة</strong><p>عرض تنبيه داخل الموقع عند وصول إشعار تجريبي.</p></div><label class="switch"><input type="checkbox" id="alertsSetting" checked><span></span></label></div>
+          <div class="setting-row"><div><strong>الإشعارات المنبثقة داخل المتصفح</strong><p>السماح بعرض إشعار من المتصفح عند إنشاء إشعار داخل NOTIFYX.</p></div><button id="enableBrowserNotifications" class="outline-btn">تفعيل إشعارات المتصفح</button></div><p id="browserPermissionStatus" class="permission-status">حالة إذن المتصفح: لم يتم طلب الإذن.</p>
+          <div class="setting-row"><div><strong>التنبيهات داخل الموقع</strong><p>عرض تنبيه داخل الصفحة عند وصول إشعار تجريبي.</p></div><label class="switch"><input type="checkbox" id="alertsSetting" checked><span></span></label></div>
           <div class="setting-row"><div><strong>حفظ بيانات العرض</strong><p>الاحتفاظ بالإشعارات التجريبية على هذا الجهاز.</p></div><label class="switch"><input type="checkbox" id="saveSetting" checked><span></span></label></div>
           <hr><h3>إدارة البيانات</h3><button id="deleteData" class="danger-btn">حذف بيانات العرض المحفوظة</button>
           <div class="security-note"><strong>معلومات الخصوصية</strong><p>هذه النسخة نموذج تجريبي محلي. لا تستخدم بيانات حقيقية أو كلمات مرور شخصية.</p></div>
