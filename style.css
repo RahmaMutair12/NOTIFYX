@@ -1437,3 +1437,282 @@ select:focus-visible {
     font-size: 9px;
   }
 }
+/* =========================================
+   NOTIFYX - LOGIN DESIGN
+   MATCH THE PROVIDED SCREENSHOT
+========================================= */
+
+.auth-screen {
+  min-height: 100vh;
+  padding: 65px 20px 35px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background:
+    radial-gradient(ellipse at 50% 15%, #102e60 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 100%, #061b3c 0%, transparent 55%),
+    #030817;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 630px;
+  padding: 48px 38px 38px;
+  border: 1px solid #24518a;
+  border-radius: 38px;
+  background:
+    linear-gradient(155deg, #122748 0%, #0b1932 48%, #071226 100%);
+  box-shadow:
+    0 25px 75px #0009,
+    0 0 30px #087bff12,
+    inset 0 1px 0 #ffffff0a;
+}
+
+/* LOGO */
+
+.auth-brand {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.auth-brand .notifyx-logo {
+  width: 155px;
+  height: 155px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 18px #087bff55);
+}
+
+.auth-brand h1 {
+  margin-top: 12px;
+  font-size: 43px;
+  font-weight: 900;
+  letter-spacing: 7px;
+  color: #ffffff;
+  text-shadow: 0 0 22px #087bff35;
+}
+
+.auth-brand p {
+  margin-top: 12px;
+  font-size: 17px;
+  color: #aabbd4;
+  direction: ltr;
+}
+
+/* LOGIN TABS */
+
+.auth-tabs {
+  display: flex;
+  gap: 7px;
+  padding: 8px;
+  margin: 60px 0 38px;
+  border-radius: 27px;
+  background: #030a19;
+  border: 1px solid #0b1b35;
+}
+
+.auth-tab {
+  flex: 1;
+  min-height: 75px;
+  padding: 15px 8px;
+  border: none;
+  border-radius: 20px;
+  background: transparent;
+  color: #aebbd0;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.auth-tab.active {
+  color: #fff;
+  background: linear-gradient(110deg, #0759d9, #087bff, #0870ee);
+  box-shadow:
+    0 5px 20px #087bff45,
+    inset 0 1px 0 #ffffff20;
+}
+
+/* FORM */
+
+#authForm label:not(.show-password) {
+  display: block;
+  margin: 27px 0 13px;
+  color: #f4f7ff;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+#authForm input:not([type="checkbox"]) {
+  width: 100%;
+  min-height: 116px;
+  padding: 20px 30px;
+  background: #050d1e;
+  border: 2px solid #29466e;
+  border-radius: 25px;
+  color: #fff;
+  font-size: 23px;
+  direction: ltr;
+  text-align: left;
+  outline: none;
+  transition: .25s ease;
+}
+
+#authForm input:not([type="checkbox"]):focus {
+  border-color: #168bff;
+  box-shadow:
+    0 0 0 3px #087bff18,
+    0 0 22px #087bff25;
+}
+
+#authForm input::placeholder {
+  color: #71839e;
+  opacity: 1;
+}
+
+/* SHOW PASSWORD */
+
+.show-password {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 13px;
+  margin: 28px 0 35px;
+  color: #aebbd0;
+  font-size: 19px;
+}
+
+.show-password input {
+  width: 29px;
+  height: 29px;
+  accent-color: #087bff;
+}
+
+/* SUBMIT BUTTON */
+
+#authSubmit {
+  width: 100%;
+  min-height: 85px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 23px;
+  background: linear-gradient(100deg, #0759df, #087bff, #00bce9);
+  color: #fff;
+  font-size: 24px;
+  font-weight: bold;
+  box-shadow: 0 9px 28px #087bff35;
+}
+
+#authSubmit:hover {
+  filter: brightness(1.13);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 35px #087bff55;
+}
+
+/* FOOTER */
+
+.auth-footer {
+  margin-top: 32px;
+  text-align: center;
+  color: #8496b0;
+  font-size: 13px;
+}
+
+/* ERROR */
+
+#authError {
+  color: #ff8494;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .auth-screen {
+    padding: 65px 14px 30px;
+    align-items: flex-start;
+  }
+
+  .auth-card {
+    max-width: 100%;
+    padding: 45px 24px 30px;
+    border-radius: 34px;
+  }
+
+  .auth-brand .notifyx-logo {
+    width: 145px;
+    height: 145px;
+    margin-bottom: 12px;
+  }
+
+  .auth-brand h1 {
+    font-size: 39px;
+    letter-spacing: 6px;
+    margin-top: 20px;
+  }
+
+  .auth-brand p {
+    font-size: 16px;
+  }
+
+  .auth-tabs {
+    margin: 62px 0 35px;
+    padding: 7px;
+    border-radius: 25px;
+  }
+
+  .auth-tab {
+    min-height: 72px;
+    font-size: 19px;
+    border-radius: 18px;
+  }
+
+  #authForm label:not(.show-password) {
+    font-size: 18px;
+    margin-top: 27px;
+  }
+
+  #authForm input:not([type="checkbox"]) {
+    min-height: 116px;
+    padding: 20px 25px;
+    font-size: 22px;
+    border-radius: 24px;
+  }
+
+  .show-password {
+    font-size: 18px;
+    margin: 28px 0 35px;
+  }
+
+  #authSubmit {
+    min-height: 82px;
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 380px) {
+  .auth-card {
+    padding: 35px 18px 25px;
+  }
+
+  .auth-brand .notifyx-logo {
+    width: 125px;
+    height: 125px;
+  }
+
+  .auth-brand h1 {
+    font-size: 34px;
+  }
+
+  .auth-tab {
+    font-size: 16px;
+  }
+
+  #authForm input:not([type="checkbox"]) {
+    min-height: 85px;
+    font-size: 18px;
+  }
+}
