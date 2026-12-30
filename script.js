@@ -422,7 +422,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
           <button class="mini-action"
             data-action="details"
-            data-id="${item.id}">
+            data-id="${escapeHTML(item.id)}">
             عرض
           </button>
 
@@ -574,7 +574,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function notificationAction(action, id) {
     const item = notifications.find(
-      n => n.id === Number(id)
+      n => String(n.id) === String(id)
     );
 
     if (!item) return;
@@ -676,7 +676,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function addNotification(app, sender, message) {
 
     const item = {
-      id:Date.now(),
+      id:crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + "-" + Math.random().toString(36).slice(2),
       app,
       sender,
       message,
@@ -705,9 +705,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }, 4500);
     }
 
-    playSound();
+    if (!paused) playSound();
 
-    if ("Notification" in window &&
+    if (!paused && "Notification" in window &&
         Notification.permission === "granted" &&
         settings.alerts) {
       try {
@@ -767,6 +767,36 @@ document.addEventListener("DOMContentLoaded", () => {
       example.sender,
       example.message
     );
+  });
+
+  // Manual notifications: explicitly entered by the signed-in user.
+  const manualButton = document.createElement("button");
+  manualButton.type = "button";
+  manualButton.className = "primary-btn";
+  manualButton.textContent = "+ إضافة إشعار";
+  const toolbar = document.querySelector(".notification-toolbar");
+  toolbar?.prepend(manualButton);
+  const manualDialog = document.createElement("dialog");
+  manualDialog.style.cssText = "max-width: min(92vw,440px);width:100%;border:1px solid #64748b;border-radius:18px;padding:22px;background:#101b2c;color:white;direction:rtl";
+  manualDialog.innerHTML = `<form id="manualForm" style="display:grid;gap:12px">
+    <h2>إضافة إشعار</h2><p>أضيفي رسالة بنفسك إلى حسابك.</p>
+    <label>المصدر<select name="app" required>${SOURCES.map(x=>`<option value="${escapeHTML(x.name)}">${escapeHTML(x.name)}</option>`).join("")}<option value="أخرى">أخرى</option></select></label>
+    <label>المرسل<input name="sender" required maxlength="100" placeholder="اسم المرسل"></label>
+    <label>الرسالة<textarea name="message" required maxlength="2000" rows="4" placeholder="محتوى الإشعار"></textarea></label>
+    <div style="display:flex;gap:10px"><button class="primary-btn" type="submit">حفظ الإشعار</button><button class="outline-btn" type="button" id="cancelManual">إلغاء</button></div>
+  </form>`;
+  document.body.appendChild(manualDialog);
+  manualDialog.querySelectorAll("input,textarea,select").forEach(el=>el.style.cssText="display:block;width:100%;box-sizing:border-box;padding:10px;margin-top:5px;border-radius:8px;background:#1e293b;color:white;border:1px solid #64748b;font:inherit");
+  manualButton.addEventListener("click",()=>manualDialog.showModal());
+  manualDialog.querySelector("#cancelManual").addEventListener("click",()=>manualDialog.close());
+  manualDialog.querySelector("form").addEventListener("submit",e=>{
+    e.preventDefault();
+    if (!account) return;
+    const f = new FormData(e.currentTarget);
+    const sender=String(f.get("sender")).trim(), message=String(f.get("message")).trim();
+    if (!sender || !message) return;
+    addNotification(String(f.get("app")),sender,message);
+    e.currentTarget.reset(); manualDialog.close();
   });
 
   // =====================================
