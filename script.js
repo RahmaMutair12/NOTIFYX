@@ -106,16 +106,12 @@ document.addEventListener("DOMContentLoaded", () => {
   // SAVE DATA
   // =====================================
 
-  async function saveNotifications() {
+  async function saveNotifications(deleteIds = []) {
     if (!account) return;
     try {
       const collection = firestore.collection("users").doc(account.uid).collection("notifications");
-      const existing = await collection.get();
-      const keep = new Set(notifications.map(item => String(item.id)));
       const batch = firestore.batch();
-      existing.docs.forEach(doc => {
-        if (!keep.has(doc.id)) batch.delete(doc.ref);
-      });
+      deleteIds.forEach(id => batch.delete(collection.doc(String(id))));
       notifications.forEach(item => batch.set(collection.doc(String(item.id)), {
         app: String(item.app || ""), sender: String(item.sender || ""),
         message: String(item.message || ""), at: Number(item.at || Date.now()),
@@ -565,9 +561,10 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    const deleteIds = notifications.map(item => String(item.id));
     notifications = [];
 
-    saveNotifications();
+    saveNotifications(deleteIds);
     renderAll();
 
     toast("تم مسح جميع الإشعارات.");
@@ -598,7 +595,7 @@ document.addEventListener("DOMContentLoaded", () => {
         n => n.id !== item.id
       );
 
-      saveNotifications();
+      saveNotifications([item.id]);
       renderAll();
 
       toast("تم حذف الإشعار.");
@@ -1149,9 +1146,10 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    const deleteIds = notifications.map(item => String(item.id));
     notifications = [];
 
-    saveNotifications();
+    saveNotifications(deleteIds);
     renderAll();
 
     toast("تم حذف بيانات العرض.");
