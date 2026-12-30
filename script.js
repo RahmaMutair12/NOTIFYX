@@ -229,6 +229,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderAll();
     updateSettingsUI();
     updateDate();
+    offerSharedMessage();
   }
 
   $("authForm").addEventListener("submit", async event => {
@@ -789,6 +790,47 @@ document.addEventListener("DOMContentLoaded", () => {
   manualDialog.querySelectorAll("input,textarea,select").forEach(el=>el.style.cssText="display:block;width:100%;box-sizing:border-box;padding:10px;margin-top:5px;border-radius:8px;background:#1e293b;color:white;border:1px solid #64748b;font:inherit");
   manualButton.addEventListener("click",()=>manualDialog.showModal());
   manualDialog.querySelector("#cancelManual").addEventListener("click",()=>manualDialog.close());
+  let sharedOffered = false;
+  let sharedPending = false;
+  async function clearSharedMessage() {
+    try {
+      const d = await openShareDB();
+      const tx = d.transaction("inbox","readwrite");
+      tx.objectStore("inbox").delete("pending");
+      tx.oncomplete = () => d.close();
+    } catch {}
+  }
+  function openShareDB() {
+    return new Promise((resolve,reject)=>{
+      const r=indexedDB.open("notifyx-share",1);
+      r.onupgradeneeded=()=>r.result.createObjectStore("inbox");
+      r.onsuccess=()=>resolve(r.result);
+      r.onerror=()=>reject(r.error);
+    });
+  }
+  async function offerSharedMessage() {
+    if (!account || sharedOffered || new URLSearchParams(location.search).get("shared") !== "1") return;
+    sharedOffered = true;
+    try {
+      const d=await openShareDB();
+      const value=await new Promise((resolve,reject)=>{
+        const tx=d.transaction("inbox","readonly");
+        const r=tx.objectStore("inbox").get("pending");
+        r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);
+        tx.oncomplete=()=>d.close();
+      });
+      if (!value || !account) return;
+      const form=manualDialog.querySelector("form");
+      form.elements.sender.value=value.title || "رسالة مشتركة";
+      form.elements.message.value=[value.text,value.url].filter(Boolean).join("\\n").slice(0,2000);
+      sharedPending=true;
+      manualDialog.showModal();
+      toast("راجعي الرسالة واختاري حفظ الإشعار لإضافتها لحسابك.");
+    } catch { toast("تعذر فتح الرسالة المشتركة."); }
+  }
+  manualDialog.addEventListener("close",()=>{
+    if(sharedPending){sharedPending=false;clearSharedMessage();history.replaceState(null,"",location.pathname);}
+  });
   manualDialog.querySelector("form").addEventListener("submit",e=>{
     e.preventDefault();
     if (!account) return;
@@ -1184,6 +1226,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // START
   // =====================================
 
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(()=>{});
   setAuthMode("login");
 
 });
