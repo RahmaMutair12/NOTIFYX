@@ -1,0 +1,6 @@
+const DB="notifyx-share", STORE="inbox";
+function db(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+async function put(value){const d=await db();return new Promise((resolve,reject)=>{const t=d.transaction(STORE,"readwrite");t.objectStore(STORE).put(value,"pending");t.oncomplete=()=>{d.close();resolve();};t.onerror=()=>reject(t.error);});}
+self.addEventListener("install",e=>e.waitUntil(self.skipWaiting()));
+self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
+self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method==="POST"&&u.origin===self.location.origin&&u.pathname===new URL("share-inbox",self.registration.scope).pathname){e.respondWith((async()=>{try{const f=await e.request.formData();const val={title:String(f.get("title")||"").slice(0,100),text:String(f.get("text")||"").slice(0,2000),url:String(f.get("url")||"").slice(0,1000)};await put(val);return Response.redirect(new URL("./?shared=1",self.registration.scope).href,303);}catch{return Response.redirect(new URL("./?shareError=1",self.registration.scope).href,303);}})());}});
