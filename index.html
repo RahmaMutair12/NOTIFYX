@@ -209,11 +209,19 @@
 
       <section id="sources" class="page"><div class="page-intro"><h1>مصادر الرسائل</h1><p>قائمة المصادر التي يمكن تجهيز تكاملاتها. ظهور المصدر هنا لا يعني أنه متصل بحسابك.</p></div><div class="integration-notice">ℹ️ المصادر التالية معروضة في واجهة NOTIFYX فقط. تفعيل استقبال الرسائل الحقيقية يحتاج إلى ربط رسمي أو تطبيق Android مساعد وخادم آمن.</div><div id="sourceCards" class="sources-grid"></div></section>
 
-      <section id="phone" class="page"><div class="page-intro"><h1>ربط الهاتف</h1><p>إعداد الاتصال بين الهاتف ولوحة التحكم.</p></div>
-        <section class="panel phone-panel"><div class="phone-illustration">▯</div><h2>اتصال الهاتف</h2><p>هذه النسخة تعرض محاكاة لعملية الاتصال. استقبال إشعارات الهاتف الحقيقية يحتاج إلى تطبيق Android مساعد.</p><div id="phoneStatus" class="connection-status">غير متصل</div>
-          <div class="phone-actions"><button id="connectPhone" class="primary-btn">اختبار واجهة الاتصال</button><button id="disconnectPhone" class="outline-btn">فصل الاختبار</button></div>
-          <div class="integration-steps"><h3>ما المطلوب للربط الحقيقي؟</h3><ol><li>تطبيق Android مساعد يطلب صلاحية الوصول إلى الإشعارات بموافقة صاحب الهاتف.</li><li>خدمة آمنة ترسل الإشعارات إلى حسابك بعد التحقق من الهوية.</li><li>اتصال مشفر بين التطبيق ولوحة NOTIFYX.</li><li>إعدادات واضحة لإيقاف المشاركة وحذف البيانات في أي وقت.</li></ol></div>
-          <div class="security-note"><strong>🔒 الخصوصية أولاً</strong><p>الموقع الحالي لا يقرأ SMS أو إشعارات التطبيقات ولا يتصل بـ Vodafone Cash أو Orange أو Etisalat. زر الاختبار يغيّر حالة العرض فقط، ولا ينشئ اتصالًا حقيقيًا.</p></div>
+      <section id="phone" class="page">
+        <div class="page-intro"><h1>ربط الهاتف</h1><p>استقبال إشعارات الهاتف على لوحة NOTIFYX مباشرة.</p></div>
+        <section class="panel phone-panel">
+          <div class="phone-illustration">▯</div><h2>توصيل تطبيق NOTIFYX</h2>
+          <div class="integration-notice">يتطلب الربط تثبيت تطبيق NOTIFYX Android على الهاتف وتسجيل الدخول بنفس حساب الموقع.</div>
+          <div class="integration-steps"><h3>خطوات التشغيل</h3><ol>
+            <li>ثبّتي تطبيق NOTIFYX Android على الهاتف.</li>
+            <li>افتحي التطبيق وسجّلي الدخول بنفس البريد المستخدم في لوحة الكمبيوتر.</li>
+            <li>اضغطي «إعداد صلاحية الإشعارات» واسمحي لتطبيق NOTIFYX بالوصول إلى الإشعارات التي تختارين مشاركتها.</li>
+            <li>فعّلي خيار موافقة المزامنة السحابية داخل تطبيق الهاتف.</li>
+            <li>افتحي لوحة NOTIFYX على الكمبيوتر بنفس الحساب؛ ستظهر الإشعارات الجديدة تلقائيًا.</li>
+          </ol></div>
+          <div class="security-note"><strong>🔒 الخصوصية أولاً</strong><p>لا تفعّلي مزامنة الإشعارات إلا بموافقة صاحب الهاتف. يمكن أن تحتوي الإشعارات على معلومات شخصية أو مالية. لا يقرأ NOTIFYX سجل SMS ولا ينفذ تكاملًا مباشرًا مع المحافظ؛ يعرض فقط محتوى الإشعار الذي يظهره التطبيق المصدر. أوقفي المزامنة أو اسحبي صلاحية الوصول في أي وقت.</p></div>
         </section>
       </section>
 
