@@ -1181,6 +1181,27 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =====================================
+  // PHONE CONNECTION STATUS
+  // =====================================
+
+  function updatePhoneStatus() {
+    const status = $("phoneConnectionStatus");
+    if (!status) return;
+    const latest = notifications
+      .filter(item => item.device === true)
+      .sort((a, b) => Number(b.at || 0) - Number(a.at || 0))[0];
+    if (latest) {
+      status.textContent = "تم استلام إشعارات من الهاتف — آخر إشعار: " + shortDate(Number(latest.at || Date.now()));
+      status.classList.add("connected");
+      phoneConnected = true;
+    } else {
+      status.textContent = "بانتظار أول إشعار من تطبيق الهاتف. تأكدي من تفعيل صلاحية الإشعارات والمزامنة.";
+      status.classList.remove("connected");
+      phoneConnected = false;
+    }
+  }
+
+  // =====================================
   // RENDER EVERYTHING
   // =====================================
 
