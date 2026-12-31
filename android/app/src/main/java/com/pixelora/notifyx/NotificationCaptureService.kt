@@ -42,7 +42,7 @@ class NotificationCaptureService : NotificationListenerService() {
             val cloudRecord = hashMapOf(
                 "app" to appName, "sender" to title.take(180),
                 "message" to body.take(1200), "at" to sbn.postTime,
-                "read" to false, "deviceTime" to time
+                "read" to false, "device" to true, "deviceTime" to time
             )
             FirebaseFirestore.getInstance().collection("users").document(user.uid)
                 .collection("notifications").add(cloudRecord)
