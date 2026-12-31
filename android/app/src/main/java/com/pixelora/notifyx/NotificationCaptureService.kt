@@ -22,8 +22,12 @@ class NotificationCaptureService : NotificationListenerService() {
         if (title.isBlank() && body.isBlank()) return
         val prefs = getSharedPreferences(PREFS, MODE_PRIVATE)
         val time = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date(sbn.postTime))
+        val appName = try {
+            val appInfo = packageManager.getApplicationInfo(sbn.packageName, 0)
+            packageManager.getApplicationLabel(appInfo).toString()
+        } catch (_: Exception) { sbn.packageName }
         val record = JSONObject().apply {
-            put("app", sbn.packageName); put("title", title.take(180))
+            put("app", appName); put("title", title.take(180))
             put("text", body.take(1200)); put("time", time)
         }
         val items = try { JSONArray(prefs.getString(KEY_ITEMS, "[]")) } catch (_: Exception) { JSONArray() }
@@ -36,7 +40,7 @@ class NotificationCaptureService : NotificationListenerService() {
         val user = FirebaseAuth.getInstance().currentUser
         if (user != null && prefs.getBoolean(KEY_SYNC, false)) {
             val cloudRecord = hashMapOf(
-                "app" to sbn.packageName, "sender" to title.take(180),
+                "app" to appName, "sender" to title.take(180),
                 "message" to body.take(1200), "at" to sbn.postTime,
                 "read" to false, "deviceTime" to time
             )
