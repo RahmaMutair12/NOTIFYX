@@ -1071,36 +1071,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateBrowserPermissionStatus();
 
-  // =====================================
-  // PHONE SIMULATION
-  // =====================================
-
-  function updatePhoneStatus() {
-
-    $("phoneStatus").className =
-      "connection-status " +
-      (phoneConnected ? "connected" : "");
-
-    $("phoneStatus").innerHTML = phoneConnected
-      ? '<span class="online-dot"></span> اتصال تجريبي نشط'
-      : "غير متصل - وضع تجريبي";
-  }
-
-  $("connectPhone").addEventListener("click", () => {
-    phoneConnected = true;
-
-    updatePhoneStatus();
-
-    toast("تم تشغيل محاكاة الاتصال.");
-  });
-
-  $("disconnectPhone").addEventListener("click", () => {
-    phoneConnected = false;
-
-    updatePhoneStatus();
-
-    toast("تم فصل الاتصال.");
-  });
+  // Phone notifications arrive through the authenticated Firestore listener.
+  // The Android companion app must be signed in to the same account and have
+  // notification access + explicit cloud-sync consent enabled.
 
   // =====================================
   // SETTINGS
